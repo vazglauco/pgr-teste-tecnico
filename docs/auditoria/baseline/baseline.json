@@ -1,0 +1,243 @@
+{
+  "base": "http://localhost:3300",
+  "repeticoes": 20,
+  "medidoEm": "2026-12-08T13:02:44.537Z",
+  "rotas": [
+    {
+      "nome": "health",
+      "url": "/health",
+      "status": 200,
+      "bytes": 141,
+      "consultas_sql": null,
+      "tempo_ms_servidor": null,
+      "fria_ms": 117.7,
+      "mediana_ms": 16.4,
+      "p95_ms": 31.7,
+      "max_ms": 31.7
+    },
+    {
+      "nome": "reunioes",
+      "url": "/api/reunioes",
+      "status": 200,
+      "bytes": 5580,
+      "consultas_sql": 61,
+      "tempo_ms_servidor": 955,
+      "fria_ms": 956.5,
+      "mediana_ms": 965.1,
+      "p95_ms": 1065.2,
+      "max_ms": 1073
+    },
+    {
+      "nome": "reunioes-planta1",
+      "url": "/api/reunioes?plantaId=1",
+      "status": 200,
+      "bytes": 5571,
+      "consultas_sql": 61,
+      "tempo_ms_servidor": 918,
+      "fria_ms": 920.2,
+      "mediana_ms": 982,
+      "p95_ms": 1135.2,
+      "max_ms": 1149.2
+    },
+    {
+      "nome": "reunioes-n5-turnoC",
+      "url": "/api/reunioes?nivel=N5&turno=C",
+      "status": 200,
+      "bytes": 5607,
+      "consultas_sql": 61,
+      "tempo_ms_servidor": 1074,
+      "fria_ms": 1075.2,
+      "mediana_ms": 1031.5,
+      "p95_ms": 1509.6,
+      "max_ms": 1832.9
+    },
+    {
+      "nome": "resumo-1",
+      "url": "/api/reunioes/1/resumo",
+      "status": 200,
+      "bytes": 3196,
+      "consultas_sql": 28,
+      "tempo_ms_servidor": 482,
+      "fria_ms": 507.5,
+      "mediana_ms": 437.8,
+      "p95_ms": 577.6,
+      "max_ms": 712.6
+    },
+    {
+      "nome": "resumo-106",
+      "url": "/api/reunioes/106/resumo",
+      "status": 200,
+      "bytes": 4564,
+      "consultas_sql": 33,
+      "tempo_ms_servidor": 530,
+      "fria_ms": 542.2,
+      "mediana_ms": 566.7,
+      "p95_ms": 646.9,
+      "max_ms": 651
+    },
+    {
+      "nome": "dashboard-1",
+      "url": "/api/dashboard/1",
+      "status": 200,
+      "bytes": 18728,
+      "consultas_sql": 96,
+      "tempo_ms_servidor": 1770,
+      "fria_ms": 1772.9,
+      "mediana_ms": 1693.5,
+      "p95_ms": 1962.1,
+      "max_ms": 2137.7
+    },
+    {
+      "nome": "dashboard-1-dias30",
+      "url": "/api/dashboard/1?dias=30",
+      "status": 200,
+      "bytes": 55284,
+      "consultas_sql": 272,
+      "tempo_ms_servidor": 5222,
+      "fria_ms": 5256.9,
+      "mediana_ms": 4725.1,
+      "p95_ms": 5314.9,
+      "max_ms": 5343.1
+    },
+    {
+      "nome": "piaps",
+      "url": "/api/piaps",
+      "status": 200,
+      "bytes": 12330,
+      "consultas_sql": 45,
+      "tempo_ms_servidor": 825,
+      "fria_ms": 827.9,
+      "mediana_ms": 804.9,
+      "p95_ms": 851.8,
+      "max_ms": 881.5
+    },
+    {
+      "nome": "piaps-aberto-top3",
+      "url": "/api/piaps?status=ABERTO&top3=true",
+      "status": 200,
+      "bytes": 12219,
+      "consultas_sql": 44,
+      "tempo_ms_servidor": 785,
+      "fria_ms": 796.8,
+      "mediana_ms": 805.2,
+      "p95_ms": 833.1,
+      "max_ms": 853.1
+    },
+    {
+      "nome": "escalonamentos",
+      "url": "/api/escalonamentos",
+      "status": 200,
+      "bytes": 6050,
+      "consultas_sql": 20,
+      "tempo_ms_servidor": 312,
+      "fria_ms": 317.5,
+      "mediana_ms": 346.6,
+      "p95_ms": 498.4,
+      "max_ms": 552.9
+    },
+    {
+      "nome": "escalonamentos-n3",
+      "url": "/api/escalonamentos?nivelOrigem=N3",
+      "status": 200,
+      "bytes": 6198,
+      "consultas_sql": 27,
+      "tempo_ms_servidor": 462,
+      "fria_ms": 463.9,
+      "mediana_ms": 395.8,
+      "p95_ms": 564.7,
+      "max_ms": 580.2
+    },
+    {
+      "nome": "erro-resumo-inexistente",
+      "url": "/api/reunioes/999999/resumo",
+      "status": 404,
+      "bytes": 43,
+      "consultas_sql": null,
+      "tempo_ms_servidor": null,
+      "fria_ms": 56,
+      "mediana_ms": 26,
+      "p95_ms": 33.4,
+      "max_ms": 33.9
+    },
+    {
+      "nome": "erro-resumo-id-invalido",
+      "url": "/api/reunioes/abc/resumo",
+      "status": 400,
+      "bytes": 43,
+      "consultas_sql": null,
+      "tempo_ms_servidor": null,
+      "fria_ms": 14,
+      "mediana_ms": 12.2,
+      "p95_ms": 17.3,
+      "max_ms": 17.7
+    },
+    {
+      "nome": "erro-dashboard-inexistente",
+      "url": "/api/dashboard/999",
+      "status": 404,
+      "bytes": 37,
+      "consultas_sql": null,
+      "tempo_ms_servidor": null,
+      "fria_ms": 22.3,
+      "mediana_ms": 23.1,
+      "p95_ms": 33.6,
+      "max_ms": 47.4
+    },
+    {
+      "nome": "erro-nivel-invalido",
+      "url": "/api/reunioes?nivel=N9",
+      "status": 400,
+      "bytes": 75,
+      "consultas_sql": null,
+      "tempo_ms_servidor": null,
+      "fria_ms": 18.6,
+      "mediana_ms": 15.6,
+      "p95_ms": 17.6,
+      "max_ms": 18.3
+    },
+    {
+      "nome": "erro-rota-inexistente",
+      "url": "/api/nao-existe",
+      "status": 404,
+      "bytes": 63,
+      "consultas_sql": null,
+      "tempo_ms_servidor": null,
+      "fria_ms": 16.1,
+      "mediana_ms": 14.6,
+      "p95_ms": 17.4,
+      "max_ms": 18.3
+    }
+  ],
+  "concorrencia": [
+    {
+      "url": "/api/dashboard/1",
+      "simultaneas": 10,
+      "ok": 10,
+      "erros": 0,
+      "total_ms": 6037.2,
+      "mediana_ms": 4367.8,
+      "max_ms": 6027.7,
+      "amostra_erro": null
+    },
+    {
+      "url": "/api/dashboard/1",
+      "simultaneas": 50,
+      "ok": 50,
+      "erros": 0,
+      "total_ms": 27235,
+      "mediana_ms": 14558.5,
+      "max_ms": 27227.5,
+      "amostra_erro": null
+    },
+    {
+      "url": "/api/reunioes",
+      "simultaneas": 50,
+      "ok": 50,
+      "erros": 0,
+      "total_ms": 16797.7,
+      "mediana_ms": 11931,
+      "max_ms": 16795.2,
+      "amostra_erro": null
+    }
+  ]
+}

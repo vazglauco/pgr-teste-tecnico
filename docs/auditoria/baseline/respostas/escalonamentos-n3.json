@@ -1,0 +1,256 @@
+{
+  "total": 15,
+  "tempo_ms": 462,
+  "consultas_sql": 27,
+  "itens": [
+    {
+      "id": 4,
+      "piap_id": 4,
+      "nivel_origem": "N3",
+      "nivel_destino": "N4",
+      "campo_escalonado_id": null,
+      "escalonamento_anterior": null,
+      "motivo": "Subida N3->N4 do PIAP #4 por necessidade de recurso/decisão no nível superior.",
+      "criado_em": "2026-04-29 09:00:00",
+      "piap_resumo": {
+        "problema": "Desvio operacional #4 identificado na unidade 8 durante ritual N3",
+        "status": "EM_TRATATIVA",
+        "planta_id": 8
+      }
+    },
+    {
+      "id": 6,
+      "piap_id": 5,
+      "nivel_origem": "N3",
+      "nivel_destino": "N4",
+      "campo_escalonado_id": null,
+      "escalonamento_anterior": null,
+      "motivo": "Subida N3->N4 do PIAP #5 por necessidade de recurso/decisão no nível superior.",
+      "criado_em": "2026-02-12 09:00:00",
+      "piap_resumo": {
+        "problema": "Desvio operacional #5 identificado na unidade 5 durante ritual N1",
+        "status": "CONCLUIDO",
+        "planta_id": 5
+      }
+    },
+    {
+      "id": 9,
+      "piap_id": 8,
+      "nivel_origem": "N3",
+      "nivel_destino": "N4",
+      "campo_escalonado_id": null,
+      "escalonamento_anterior": null,
+      "motivo": "Subida N3->N4 do PIAP #8 por necessidade de recurso/decisão no nível superior.",
+      "criado_em": "2026-12-09 09:00:00",
+      "piap_resumo": {
+        "problema": "Desvio operacional #8 identificado na unidade 12 durante ritual N5",
+        "status": "ABERTO",
+        "planta_id": 12
+      }
+    },
+    {
+      "id": 12,
+      "piap_id": 9,
+      "nivel_origem": "N3",
+      "nivel_destino": "N4",
+      "campo_escalonado_id": 11,
+      "escalonamento_anterior": {
+        "id": 11,
+        "nivel_origem": "N2",
+        "nivel_destino": "N3"
+      },
+      "motivo": "Subida N3->N4 do PIAP #9 por necessidade de recurso/decisão no nível superior.",
+      "criado_em": "2026-03-03 11:00:00",
+      "piap_resumo": {
+        "problema": "Desvio operacional #9 identificado na unidade 1 durante ritual N1",
+        "status": "ABERTO",
+        "planta_id": 1
+      }
+    },
+    {
+      "id": 13,
+      "piap_id": 10,
+      "nivel_origem": "N3",
+      "nivel_destino": "N4",
+      "campo_escalonado_id": null,
+      "escalonamento_anterior": null,
+      "motivo": "Subida N3->N4 do PIAP #10 por necessidade de recurso/decisão no nível superior.",
+      "criado_em": "2026-01-29 09:00:00",
+      "piap_resumo": {
+        "problema": "Desvio operacional #10 identificado na unidade 2 durante ritual N2",
+        "status": "CONCLUIDO",
+        "planta_id": 2
+      }
+    },
+    {
+      "id": 16,
+      "piap_id": 11,
+      "nivel_origem": "N3",
+      "nivel_destino": "N4",
+      "campo_escalonado_id": 15,
+      "escalonamento_anterior": {
+        "id": 15,
+        "nivel_origem": "N2",
+        "nivel_destino": "N3"
+      },
+      "motivo": "Subida N3->N4 do PIAP #11 por necessidade de recurso/decisão no nível superior.",
+      "criado_em": "2026-11-18 11:00:00",
+      "piap_resumo": {
+        "problema": "Desvio operacional #11 identificado na unidade 6 durante ritual N3",
+        "status": "ABERTO",
+        "planta_id": 6
+      }
+    },
+    {
+      "id": 20,
+      "piap_id": 12,
+      "nivel_origem": "N3",
+      "nivel_destino": "N4",
+      "campo_escalonado_id": 19,
+      "escalonamento_anterior": {
+        "id": 19,
+        "nivel_origem": "N2",
+        "nivel_destino": "N3"
+      },
+      "motivo": "Subida N3->N4 do PIAP #12 por necessidade de recurso/decisão no nível superior.",
+      "criado_em": "2026-07-22 13:00:00",
+      "piap_resumo": {
+        "problema": "Desvio operacional #12 identificado na unidade 8 durante ritual N1",
+        "status": "CONCLUIDO",
+        "planta_id": 8
+      }
+    },
+    {
+      "id": 22,
+      "piap_id": 13,
+      "nivel_origem": "N3",
+      "nivel_destino": "N4",
+      "campo_escalonado_id": null,
+      "escalonamento_anterior": null,
+      "motivo": "Subida N3->N4 do PIAP #13 por necessidade de recurso/decisão no nível superior.",
+      "criado_em": "2026-07-20 09:00:00",
+      "piap_resumo": {
+        "problema": "Desvio operacional #13 identificado na unidade 5 durante ritual N3",
+        "status": "CONCLUIDO",
+        "planta_id": 5
+      }
+    },
+    {
+      "id": 23,
+      "piap_id": 14,
+      "nivel_origem": "N3",
+      "nivel_destino": "N4",
+      "campo_escalonado_id": null,
+      "escalonamento_anterior": null,
+      "motivo": "Subida N3->N4 do PIAP #14 por necessidade de recurso/decisão no nível superior.",
+      "criado_em": "2026-01-07 09:00:00",
+      "piap_resumo": {
+        "problema": "Desvio operacional #14 identificado na unidade 10 durante ritual N5",
+        "status": "EM_ANALISE",
+        "planta_id": 10
+      }
+    },
+    {
+      "id": 27,
+      "piap_id": 16,
+      "nivel_origem": "N3",
+      "nivel_destino": "N4",
+      "campo_escalonado_id": 26,
+      "escalonamento_anterior": {
+        "id": 26,
+        "nivel_origem": "N2",
+        "nivel_destino": "N3"
+      },
+      "motivo": "Subida N3->N4 do PIAP #16 por necessidade de recurso/decisão no nível superior.",
+      "criado_em": "2026-10-23 11:00:00",
+      "piap_resumo": {
+        "problema": "Desvio operacional #16 identificado na unidade 1 durante ritual N2",
+        "status": "EM_TRATATIVA",
+        "planta_id": 1
+      }
+    },
+    {
+      "id": 32,
+      "piap_id": 21,
+      "nivel_origem": "N3",
+      "nivel_destino": "N4",
+      "campo_escalonado_id": null,
+      "escalonamento_anterior": null,
+      "motivo": "Subida N3->N4 do PIAP #21 por necessidade de recurso/decisão no nível superior.",
+      "criado_em": "2026-08-13 09:00:00",
+      "piap_resumo": {
+        "problema": "Desvio operacional #21 identificado na unidade 4 durante ritual N2",
+        "status": "EM_TRATATIVA",
+        "planta_id": 4
+      }
+    },
+    {
+      "id": 35,
+      "piap_id": 22,
+      "nivel_origem": "N3",
+      "nivel_destino": "N4",
+      "campo_escalonado_id": 34,
+      "escalonamento_anterior": {
+        "id": 34,
+        "nivel_origem": "N2",
+        "nivel_destino": "N3"
+      },
+      "motivo": "Subida N3->N4 do PIAP #22 por necessidade de recurso/decisão no nível superior.",
+      "criado_em": "2026-07-30 13:00:00",
+      "piap_resumo": {
+        "problema": "Desvio operacional #22 identificado na unidade 9 durante ritual N1",
+        "status": "EM_TRATATIVA",
+        "planta_id": 9
+      }
+    },
+    {
+      "id": 40,
+      "piap_id": 26,
+      "nivel_origem": "N3",
+      "nivel_destino": "N4",
+      "campo_escalonado_id": null,
+      "escalonamento_anterior": null,
+      "motivo": "Subida N3->N4 do PIAP #26 por necessidade de recurso/decisão no nível superior.",
+      "criado_em": "2026-01-02 09:00:00",
+      "piap_resumo": {
+        "problema": "Desvio operacional #26 identificado na unidade 11 durante ritual N1",
+        "status": "CONCLUIDO",
+        "planta_id": 11
+      }
+    },
+    {
+      "id": 44,
+      "piap_id": 28,
+      "nivel_origem": "N3",
+      "nivel_destino": "N4",
+      "campo_escalonado_id": 43,
+      "escalonamento_anterior": {
+        "id": 43,
+        "nivel_origem": "N2",
+        "nivel_destino": "N3"
+      },
+      "motivo": "Subida N3->N4 do PIAP #28 por necessidade de recurso/decisão no nível superior.",
+      "criado_em": "2026-05-27 11:00:00",
+      "piap_resumo": {
+        "problema": "Desvio operacional #28 identificado na unidade 6 durante ritual N4",
+        "status": "EM_TRATATIVA",
+        "planta_id": 6
+      }
+    },
+    {
+      "id": 48,
+      "piap_id": 31,
+      "nivel_origem": "N3",
+      "nivel_destino": "N4",
+      "campo_escalonado_id": null,
+      "escalonamento_anterior": null,
+      "motivo": "Subida N3->N4 do PIAP #31 por necessidade de recurso/decisão no nível superior.",
+      "criado_em": "2026-07-13 09:00:00",
+      "piap_resumo": {
+        "problema": "Desvio operacional #31 identificado na unidade 3 durante ritual N3",
+        "status": "CONCLUIDO",
+        "planta_id": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,474 @@
+{
+  "total": 12,
+  "tempo_ms": 785,
+  "consultas_sql": 44,
+  "itens": [
+    {
+      "id": 3,
+      "planta_id": 10,
+      "reuniao_id": 4,
+      "criado_por": {
+        "id": 10,
+        "nome": "Colaborador Simulado 010",
+        "cargo": "Diretor Industrial"
+      },
+      "problema": "Desvio operacional #3 identificado na unidade 10 durante ritual N1",
+      "impacto": "Impacto estimado de 10.8% em perda de ritmo/qualidade",
+      "acao_imediata": "Contenção imediata aplicada pela equipe de turno para anomalia #3",
+      "top3": true,
+      "go_and_see": false,
+      "suporte_solicitado": false,
+      "status": "ABERTO",
+      "criado_em": "2026-02-10 08:15:00",
+      "escalonamentos": [
+        {
+          "id": 3,
+          "nivel_origem": "N4",
+          "nivel_destino": "N5",
+          "campo_escalonado_id": null,
+          "motivo": "Subida N4->N5 do PIAP #3 por necessidade de recurso/decisão no nível superior.",
+          "criado_em": "2026-02-10 09:00:00"
+        }
+      ],
+      "comentarios": [
+        {
+          "id": 8664,
+          "autor": "Colaborador Simulado 056",
+          "texto": "Registro de acompanhamento #8664 referente a PIAP 3, com status operacional e próximo passo acordado.",
+          "criado_em": "2026-03-01 12:30:00"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "planta_id": 12,
+      "reuniao_id": 9,
+      "criado_por": {
+        "id": 132,
+        "nome": "Colaborador Simulado 132",
+        "cargo": "Diretor Industrial"
+      },
+      "problema": "Desvio operacional #8 identificado na unidade 12 durante ritual N5",
+      "impacto": "Impacto estimado de 6% em perda de ritmo/qualidade",
+      "acao_imediata": "Contenção imediata aplicada pela equipe de turno para anomalia #8",
+      "top3": true,
+      "go_and_see": true,
+      "suporte_solicitado": true,
+      "status": "ABERTO",
+      "criado_em": "2026-12-09 08:15:00",
+      "escalonamentos": [
+        {
+          "id": 9,
+          "nivel_origem": "N3",
+          "nivel_destino": "N4",
+          "campo_escalonado_id": null,
+          "motivo": "Subida N3->N4 do PIAP #8 por necessidade de recurso/decisão no nível superior.",
+          "criado_em": "2026-12-09 09:00:00"
+        },
+        {
+          "id": 10,
+          "nivel_origem": "N4",
+          "nivel_destino": "N5",
+          "campo_escalonado_id": 9,
+          "motivo": "Subida N4->N5 do PIAP #8 por necessidade de recurso/decisão no nível superior.",
+          "criado_em": "2026-12-09 11:00:00"
+        }
+      ],
+      "comentarios": []
+    },
+    {
+      "id": 9,
+      "planta_id": 1,
+      "reuniao_id": 10,
+      "criado_por": {
+        "id": 1,
+        "nome": "Colaborador Simulado 001",
+        "cargo": "Técnico de Processo"
+      },
+      "problema": "Desvio operacional #9 identificado na unidade 1 durante ritual N1",
+      "impacto": "Impacto estimado de 4.8% em perda de ritmo/qualidade",
+      "acao_imediata": "Contenção imediata aplicada pela equipe de turno para anomalia #9",
+      "top3": true,
+      "go_and_see": false,
+      "suporte_solicitado": true,
+      "status": "ABERTO",
+      "criado_em": "2026-03-03 08:15:00",
+      "escalonamentos": [
+        {
+          "id": 11,
+          "nivel_origem": "N2",
+          "nivel_destino": "N3",
+          "campo_escalonado_id": null,
+          "motivo": "Subida N2->N3 do PIAP #9 por necessidade de recurso/decisão no nível superior.",
+          "criado_em": "2026-03-03 09:00:00"
+        },
+        {
+          "id": 12,
+          "nivel_origem": "N3",
+          "nivel_destino": "N4",
+          "campo_escalonado_id": 11,
+          "motivo": "Subida N3->N4 do PIAP #9 por necessidade de recurso/decisão no nível superior.",
+          "criado_em": "2026-03-03 11:00:00"
+        }
+      ],
+      "comentarios": []
+    },
+    {
+      "id": 33,
+      "planta_id": 11,
+      "reuniao_id": 34,
+      "criado_por": {
+        "id": 11,
+        "nome": "Colaborador Simulado 011",
+        "cargo": "Operador de Linha"
+      },
+      "problema": "Desvio operacional #33 identificado na unidade 11 durante ritual N2",
+      "impacto": "Impacto estimado de 9.4% em perda de ritmo/qualidade",
+      "acao_imediata": "Contenção imediata aplicada pela equipe de turno para anomalia #33",
+      "top3": true,
+      "go_and_see": false,
+      "suporte_solicitado": false,
+      "status": "ABERTO",
+      "criado_em": "2026-04-07 08:15:00",
+      "escalonamentos": [
+        {
+          "id": 51,
+          "nivel_origem": "N2",
+          "nivel_destino": "N3",
+          "campo_escalonado_id": null,
+          "motivo": "Subida N2->N3 do PIAP #33 por necessidade de recurso/decisão no nível superior.",
+          "criado_em": "2026-04-07 09:00:00"
+        }
+      ],
+      "comentarios": [
+        {
+          "id": 16943,
+          "autor": "Colaborador Simulado 099",
+          "texto": "Registro de acompanhamento #16943 referente a PIAP 33, com status operacional e próximo passo acordado.",
+          "criado_em": "2026-06-21 12:30:00"
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "planta_id": 9,
+      "reuniao_id": 54,
+      "criado_por": {
+        "id": 129,
+        "nome": "Colaborador Simulado 129",
+        "cargo": "Técnico de Processo"
+      },
+      "problema": "Desvio operacional #53 identificado na unidade 9 durante ritual N1",
+      "impacto": "Impacto estimado de 5.7% em perda de ritmo/qualidade",
+      "acao_imediata": "Contenção imediata aplicada pela equipe de turno para anomalia #53",
+      "top3": true,
+      "go_and_see": false,
+      "suporte_solicitado": false,
+      "status": "ABERTO",
+      "criado_em": "2026-06-21 08:15:00",
+      "escalonamentos": [
+        {
+          "id": 89,
+          "nivel_origem": "N1",
+          "nivel_destino": "N2",
+          "campo_escalonado_id": null,
+          "motivo": "Subida N1->N2 do PIAP #53 por necessidade de recurso/decisão no nível superior.",
+          "criado_em": "2026-06-21 09:00:00"
+        },
+        {
+          "id": 90,
+          "nivel_origem": "N2",
+          "nivel_destino": "N3",
+          "campo_escalonado_id": 89,
+          "motivo": "Subida N2->N3 do PIAP #53 por necessidade de recurso/decisão no nível superior.",
+          "criado_em": "2026-06-21 11:00:00"
+        },
+        {
+          "id": 91,
+          "nivel_origem": "N3",
+          "nivel_destino": "N4",
+          "campo_escalonado_id": 90,
+          "motivo": "Subida N3->N4 do PIAP #53 por necessidade de recurso/decisão no nível superior.",
+          "criado_em": "2026-06-21 13:00:00"
+        },
+        {
+          "id": 92,
+          "nivel_origem": "N4",
+          "nivel_destino": "N5",
+          "campo_escalonado_id": 91,
+          "motivo": "Subida N4->N5 do PIAP #53 por necessidade de recurso/decisão no nível superior.",
+          "criado_em": "2026-06-21 15:00:00"
+        }
+      ],
+      "comentarios": []
+    },
+    {
+      "id": 69,
+      "planta_id": 6,
+      "reuniao_id": 70,
+      "criado_por": {
+        "id": 6,
+        "nome": "Colaborador Simulado 006",
+        "cargo": "Supervisor de Turno"
+      },
+      "problema": "Desvio operacional #69 identificado na unidade 6 durante ritual N1",
+      "impacto": "Impacto estimado de 17.2% em perda de ritmo/qualidade",
+      "acao_imediata": "Contenção imediata aplicada pela equipe de turno para anomalia #69",
+      "top3": true,
+      "go_and_see": true,
+      "suporte_solicitado": false,
+      "status": "ABERTO",
+      "criado_em": "2026-10-01 08:15:00",
+      "escalonamentos": [
+        {
+          "id": 114,
+          "nivel_origem": "N1",
+          "nivel_destino": "N2",
+          "campo_escalonado_id": null,
+          "motivo": "Subida N1->N2 do PIAP #69 por necessidade de recurso/decisão no nível superior.",
+          "criado_em": "2026-10-01 09:00:00"
+        }
+      ],
+      "comentarios": []
+    },
+    {
+      "id": 74,
+      "planta_id": 2,
+      "reuniao_id": 75,
+      "criado_por": {
+        "id": 122,
+        "nome": "Colaborador Simulado 122",
+        "cargo": "Técnico de Processo"
+      },
+      "problema": "Desvio operacional #74 identificado na unidade 2 durante ritual N2",
+      "impacto": "Impacto estimado de 9.8% em perda de ritmo/qualidade",
+      "acao_imediata": "Contenção imediata aplicada pela equipe de turno para anomalia #74",
+      "top3": true,
+      "go_and_see": false,
+      "suporte_solicitado": false,
+      "status": "ABERTO",
+      "criado_em": "2026-02-13 08:15:00",
+      "escalonamentos": [
+        {
+          "id": 122,
+          "nivel_origem": "N1",
+          "nivel_destino": "N2",
+          "campo_escalonado_id": null,
+          "motivo": "Subida N1->N2 do PIAP #74 por necessidade de recurso/decisão no nível superior.",
+          "criado_em": "2026-02-13 09:00:00"
+        },
+        {
+          "id": 123,
+          "nivel_origem": "N2",
+          "nivel_destino": "N3",
+          "campo_escalonado_id": 122,
+          "motivo": "Subida N2->N3 do PIAP #74 por necessidade de recurso/decisão no nível superior.",
+          "criado_em": "2026-02-13 11:00:00"
+        },
+        {
+          "id": 124,
+          "nivel_origem": "N3",
+          "nivel_destino": "N4",
+          "campo_escalonado_id": 123,
+          "motivo": "Subida N3->N4 do PIAP #74 por necessidade de recurso/decisão no nível superior.",
+          "criado_em": "2026-02-13 13:00:00"
+        }
+      ],
+      "comentarios": [
+        {
+          "id": 17403,
+          "autor": "Colaborador Simulado 047",
+          "texto": "Registro de acompanhamento #17403 referente a PIAP 74, com status operacional e próximo passo acordado.",
+          "criado_em": "2026-10-19 12:30:00"
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "planta_id": 1,
+      "reuniao_id": 76,
+      "criado_por": {
+        "id": 1,
+        "nome": "Colaborador Simulado 001",
+        "cargo": "Técnico de Processo"
+      },
+      "problema": "Desvio operacional #75 identificado na unidade 1 durante ritual N2",
+      "impacto": "Impacto estimado de 1.6% em perda de ritmo/qualidade",
+      "acao_imediata": "Contenção imediata aplicada pela equipe de turno para anomalia #75",
+      "top3": true,
+      "go_and_see": false,
+      "suporte_solicitado": true,
+      "status": "ABERTO",
+      "criado_em": "2026-05-22 08:15:00",
+      "escalonamentos": [
+        {
+          "id": 125,
+          "nivel_origem": "N3",
+          "nivel_destino": "N4",
+          "campo_escalonado_id": null,
+          "motivo": "Subida N3->N4 do PIAP #75 por necessidade de recurso/decisão no nível superior.",
+          "criado_em": "2026-05-22 09:00:00"
+        },
+        {
+          "id": 126,
+          "nivel_origem": "N4",
+          "nivel_destino": "N5",
+          "campo_escalonado_id": 125,
+          "motivo": "Subida N4->N5 do PIAP #75 por necessidade de recurso/decisão no nível superior.",
+          "criado_em": "2026-05-22 11:00:00"
+        }
+      ],
+      "comentarios": []
+    },
+    {
+      "id": 101,
+      "planta_id": 8,
+      "reuniao_id": 102,
+      "criado_por": {
+        "id": 128,
+        "nome": "Colaborador Simulado 128",
+        "cargo": "Técnico de Processo"
+      },
+      "problema": "Desvio operacional #101 identificado na unidade 8 durante ritual N1",
+      "impacto": "Impacto estimado de 17.9% em perda de ritmo/qualidade",
+      "acao_imediata": "Contenção imediata aplicada pela equipe de turno para anomalia #101",
+      "top3": true,
+      "go_and_see": false,
+      "suporte_solicitado": false,
+      "status": "ABERTO",
+      "criado_em": "2026-09-07 08:15:00",
+      "escalonamentos": [
+        {
+          "id": 168,
+          "nivel_origem": "N2",
+          "nivel_destino": "N3",
+          "campo_escalonado_id": null,
+          "motivo": "Subida N2->N3 do PIAP #101 por necessidade de recurso/decisão no nível superior.",
+          "criado_em": "2026-09-07 09:00:00"
+        }
+      ],
+      "comentarios": []
+    },
+    {
+      "id": 113,
+      "planta_id": 1,
+      "reuniao_id": 114,
+      "criado_por": {
+        "id": 121,
+        "nome": "Colaborador Simulado 121",
+        "cargo": "Operador de Linha"
+      },
+      "problema": "Desvio operacional #113 identificado na unidade 1 durante ritual N1",
+      "impacto": "Impacto estimado de 10.1% em perda de ritmo/qualidade",
+      "acao_imediata": "Contenção imediata aplicada pela equipe de turno para anomalia #113",
+      "top3": true,
+      "go_and_see": true,
+      "suporte_solicitado": false,
+      "status": "ABERTO",
+      "criado_em": "2026-10-10 08:15:00",
+      "escalonamentos": [
+        {
+          "id": 188,
+          "nivel_origem": "N4",
+          "nivel_destino": "N5",
+          "campo_escalonado_id": null,
+          "motivo": "Subida N4->N5 do PIAP #113 por necessidade de recurso/decisão no nível superior.",
+          "criado_em": "2026-10-10 09:00:00"
+        }
+      ],
+      "comentarios": [
+        {
+          "id": 19440,
+          "autor": "Colaborador Simulado 173",
+          "texto": "Registro de acompanhamento #19440 referente a PIAP 113, com status operacional e próximo passo acordado.",
+          "criado_em": "2026-11-04 12:30:00"
+        },
+        {
+          "id": 170,
+          "autor": "Colaborador Simulado 072",
+          "texto": "Registro de acompanhamento #170 referente a PIAP 113, com status operacional e próximo passo acordado.",
+          "criado_em": "2026-10-25 12:30:00"
+        }
+      ]
+    },
+    {
+      "id": 123,
+      "planta_id": 1,
+      "reuniao_id": 124,
+      "criado_por": {
+        "id": 1,
+        "nome": "Colaborador Simulado 001",
+        "cargo": "Técnico de Processo"
+      },
+      "problema": "Desvio operacional #123 identificado na unidade 1 durante ritual N1",
+      "impacto": "Impacto estimado de 15.4% em perda de ritmo/qualidade",
+      "acao_imediata": "Contenção imediata aplicada pela equipe de turno para anomalia #123",
+      "top3": true,
+      "go_and_see": false,
+      "suporte_solicitado": false,
+      "status": "ABERTO",
+      "criado_em": "2026-07-03 08:15:00",
+      "escalonamentos": [
+        {
+          "id": 209,
+          "nivel_origem": "N2",
+          "nivel_destino": "N3",
+          "campo_escalonado_id": null,
+          "motivo": "Subida N2->N3 do PIAP #123 por necessidade de recurso/decisão no nível superior.",
+          "criado_em": "2026-07-03 09:00:00"
+        }
+      ],
+      "comentarios": [
+        {
+          "id": 13918,
+          "autor": "Colaborador Simulado 119",
+          "texto": "Registro de acompanhamento #13918 referente a PIAP 123, com status operacional e próximo passo acordado.",
+          "criado_em": "2026-11-04 12:30:00"
+        },
+        {
+          "id": 311,
+          "autor": "Colaborador Simulado 013",
+          "texto": "Registro de acompanhamento #311 referente a PIAP 123, com status operacional e próximo passo acordado.",
+          "criado_em": "2026-09-24 12:30:00"
+        }
+      ]
+    },
+    {
+      "id": 128,
+      "planta_id": 2,
+      "reuniao_id": 129,
+      "criado_por": {
+        "id": 122,
+        "nome": "Colaborador Simulado 122",
+        "cargo": "Técnico de Processo"
+      },
+      "problema": "Desvio operacional #128 identificado na unidade 2 durante ritual N2",
+      "impacto": "Impacto estimado de 13.7% em perda de ritmo/qualidade",
+      "acao_imediata": "Contenção imediata aplicada pela equipe de turno para anomalia #128",
+      "top3": true,
+      "go_and_see": false,
+      "suporte_solicitado": false,
+      "status": "ABERTO",
+      "criado_em": "2026-02-09 08:15:00",
+      "escalonamentos": [
+        {
+          "id": 218,
+          "nivel_origem": "N3",
+          "nivel_destino": "N4",
+          "campo_escalonado_id": null,
+          "motivo": "Subida N3->N4 do PIAP #128 por necessidade de recurso/decisão no nível superior.",
+          "criado_em": "2026-02-09 09:00:00"
+        },
+        {
+          "id": 219,
+          "nivel_origem": "N4",
+          "nivel_destino": "N5",
+          "campo_escalonado_id": 218,
+          "motivo": "Subida N4->N5 do PIAP #128 por necessidade de recurso/decisão no nível superior.",
+          "criado_em": "2026-02-09 11:00:00"
+        }
+      ],
+      "comentarios": []
+    }
+  ]
+}

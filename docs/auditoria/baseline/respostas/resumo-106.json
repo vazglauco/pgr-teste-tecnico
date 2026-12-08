@@ -1,0 +1,218 @@
+{
+  "tempo_ms": 530,
+  "consultas_sql": 33,
+  "reuniao": {
+    "id": 106,
+    "planta_id": 12,
+    "planta": {
+      "nome": "Unidade Industrial Mi",
+      "codigo": "PL-12"
+    },
+    "nivel": "N3",
+    "data_reuniao": "2026-09-01",
+    "dia_semana": "terça-feira",
+    "inicio": "2026-09-01 07:00:00",
+    "fim": "2026-09-01 07:45:00",
+    "status": "CONCLUIDA",
+    "campo_timer_segundos": 2319,
+    "resumo_texto": "Síntese da reunião N3 da unidade 12 em 2026-09-01 com revisão de KPIs e tratativas de rotina."
+  },
+  "tempo_total_pilares_segundos": 1618,
+  "participantes": [
+    {
+      "pessoa_id": 48,
+      "nome": "Colaborador Simulado 048",
+      "email": "colaborador48@simulado.local",
+      "cargo": "Supervisor de Turno",
+      "presente": true,
+      "papel": "Facilitador"
+    },
+    {
+      "pessoa_id": 49,
+      "nome": "Colaborador Simulado 049",
+      "email": "colaborador49@simulado.local",
+      "cargo": "Técnico de Processo",
+      "presente": true,
+      "papel": "Especialista"
+    },
+    {
+      "pessoa_id": 108,
+      "nome": "Colaborador Simulado 108",
+      "email": "colaborador108@simulado.local",
+      "cargo": "Coordenador de Área",
+      "presente": true,
+      "papel": "Secretário"
+    },
+    {
+      "pessoa_id": 168,
+      "nome": "Colaborador Simulado 168",
+      "email": "colaborador168@simulado.local",
+      "cargo": "Gerente de Manufatura",
+      "presente": true,
+      "papel": "Especialista"
+    }
+  ],
+  "pilares": [
+    {
+      "pilar_id": 1,
+      "descricao": "Segurança",
+      "ordem": 1,
+      "timer_segundos": 307,
+      "observacao": "Pauta Segurança revisada na reunião 106 (N3)."
+    },
+    {
+      "pilar_id": 2,
+      "descricao": "Qualidade",
+      "ordem": 2,
+      "timer_segundos": 410,
+      "observacao": "Pauta Qualidade revisada na reunião 106 (N3)."
+    },
+    {
+      "pilar_id": 3,
+      "descricao": "Entrega",
+      "ordem": 3,
+      "timer_segundos": 394,
+      "observacao": "Pauta Entrega revisada na reunião 106 (N3)."
+    },
+    {
+      "pilar_id": 4,
+      "descricao": "Custo",
+      "ordem": 4,
+      "timer_segundos": 262,
+      "observacao": "Pauta Custo revisada na reunião 106 (N3)."
+    },
+    {
+      "pilar_id": 5,
+      "descricao": "Gente",
+      "ordem": 5,
+      "timer_segundos": 121,
+      "observacao": "Pauta Gente revisada na reunião 106 (N3)."
+    },
+    {
+      "pilar_id": 6,
+      "descricao": "Meio Ambiente",
+      "ordem": 6,
+      "timer_segundos": 124,
+      "observacao": "Pauta Meio Ambiente revisada na reunião 106 (N3)."
+    }
+  ],
+  "indicadores": [
+    {
+      "id": 106,
+      "indicador_id": 2,
+      "nome": "Speed Loss",
+      "unidade": "%",
+      "periodo": "2026-09-01",
+      "real": 10.58,
+      "acumulado": 10.89,
+      "override_valor": null,
+      "valor_efetivo": 10.58,
+      "origem": "TELEMETRIA",
+      "semaforo": "VERMELHO"
+    },
+    {
+      "id": 20106,
+      "indicador_id": 2,
+      "nome": "Speed Loss",
+      "unidade": "%",
+      "periodo": "2026-09-01",
+      "real": 2.48,
+      "acumulado": 2.57,
+      "override_valor": null,
+      "valor_efetivo": 2.48,
+      "origem": "SISTEMA",
+      "semaforo": "VERDE"
+    },
+    {
+      "id": 40106,
+      "indicador_id": 2,
+      "nome": "Speed Loss",
+      "unidade": "%",
+      "periodo": "2026-09-01",
+      "real": 14.12,
+      "acumulado": 14.76,
+      "override_valor": null,
+      "valor_efetivo": 14.12,
+      "origem": "TELEMETRIA",
+      "semaforo": "VERMELHO"
+    },
+    {
+      "id": 60106,
+      "indicador_id": 2,
+      "nome": "Speed Loss",
+      "unidade": "%",
+      "periodo": "2026-09-01",
+      "real": 9.79,
+      "acumulado": 9.09,
+      "override_valor": 8.98,
+      "valor_efetivo": 8.98,
+      "origem": "OVERRIDE_MANUAL",
+      "semaforo": "AMARELO"
+    }
+  ],
+  "planos_acao": [
+    {
+      "id": 105,
+      "dono": {
+        "id": 12,
+        "nome": "Colaborador Simulado 012",
+        "cargo": "Operador de Linha"
+      },
+      "descricao": "Contramedida estruturada 105 definida na reunião 106 (N3) para estabilização operacional.",
+      "prazo": "2026-12-08",
+      "status": "EM_ANDAMENTO",
+      "semaforo": "VERDE",
+      "concluido": false,
+      "comentarios": []
+    }
+  ],
+  "piaps": [
+    {
+      "id": 105,
+      "criado_por_id": 12,
+      "problema": "Desvio operacional #105 identificado na unidade 12 durante ritual N3",
+      "impacto": "Impacto estimado de 13.7% em perda de ritmo/qualidade",
+      "acao_imediata": "Contenção imediata aplicada pela equipe de turno para anomalia #105",
+      "top3": false,
+      "go_and_see": false,
+      "suporte_solicitado": true,
+      "status": "EM_ANALISE",
+      "criado_em": "2026-09-01 08:15:00",
+      "escalonamentos": [
+        {
+          "id": 173,
+          "nivel_origem": "N4",
+          "nivel_destino": "N5",
+          "campo_escalonado_id": null,
+          "motivo": "Subida N4->N5 do PIAP #105 por necessidade de recurso/decisão no nível superior."
+        }
+      ]
+    }
+  ],
+  "comentarios": [
+    {
+      "id": 11179,
+      "autor": "Colaborador Simulado 097",
+      "texto": "Registro de acompanhamento #11179 referente a REUNIAO 106, com status operacional e próximo passo acordado.",
+      "criado_em": "2026-10-12 12:30:00"
+    },
+    {
+      "id": 12102,
+      "autor": "Colaborador Simulado 110",
+      "texto": "Registro de acompanhamento #12102 referente a REUNIAO 106, com status operacional e próximo passo acordado.",
+      "criado_em": "2026-06-29 12:30:00"
+    },
+    {
+      "id": 12491,
+      "autor": "Colaborador Simulado 175",
+      "texto": "Registro de acompanhamento #12491 referente a REUNIAO 106, com status operacional e próximo passo acordado.",
+      "criado_em": "2026-07-05 12:30:00"
+    },
+    {
+      "id": 17128,
+      "autor": "Colaborador Simulado 136",
+      "texto": "Registro de acompanhamento #17128 referente a REUNIAO 106, com status operacional e próximo passo acordado.",
+      "criado_em": "2026-05-23 12:30:00"
+    }
+  ]
+}
