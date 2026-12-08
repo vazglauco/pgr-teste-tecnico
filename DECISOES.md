@@ -134,13 +134,15 @@ As decisões partem do que foi descoberto na [auditoria do legado](docs/auditori
 
 ---
 
-## D9. Testes: Jest para regras, Testcontainers para integração, gabarito do legado para contrato
+## D9. Testes: Vitest para regras, Testcontainers para integração, gabarito do legado para contrato
 
 **Escolha.**
-- **Unitários (Jest):** cada regra de negócio é uma função pura, testada sem banco: semáforo, valor efetivo, conversão de número com vírgula, escolha de meta, plano em aberto, tendência e validação de parâmetros. Jest é o padrão do NestJS.
-- **Integração (Testcontainers):** cada teste sobe um Postgres 16 real em container, aplica o `schema.sql`, carrega a massa oficial (seed 20261130) e os índices, e chama as rotas pela API.
+- **Unitários (Vitest):** cada regra de negócio é uma função pura, testada sem banco: semáforo, valor efetivo, conversão de número com vírgula, escolha de meta, plano em aberto, tendência e validação de parâmetros.
+- **Integração (Testcontainers):** a suíte sobe uma vez um Postgres 16 real em container, aplica o `schema.sql`, carrega a massa oficial (seed 20261130) e os índices, e chama as rotas pela API.
 - **Contrato:** a resposta de cada rota é comparada com o gabarito salvo do legado (`docs/auditoria/baseline/respostas/`). A estrutura tem de ser idêntica; os valores também, exceto onde uma correção documentada (D2, D4, D5) explica a diferença.
 - **Front-end:** testes de componente com Vitest e Testing Library para as partes com lógica (cor do semáforo, agrupamento por dia).
+
+**Por que Vitest e não Jest.** O plano começou com Jest, o padrão histórico do NestJS. Na fase 1 apareceu o impedimento: o NestJS 12 e o Kysely 0.29 são distribuídos só como módulos ES (ESM), e o Jest ainda trata ESM como experimental. O próprio modelo oficial de projeto do NestJS 12 já usa Vitest. Com isso a API passou a ser ESM (`"type": "module"`, imports com `.js`), e front e back usam o mesmo executor de testes.
 
 **Alternativa descartada.** PGlite (Postgres compilado para WebAssembly, sem Docker). Seria cômodo, mas não é o Postgres que roda em produção. Como o ambiente do teste já exige Docker, o Testcontainers testa contra o banco real.
 
@@ -181,11 +183,25 @@ As decisões partem do que foi descoberto na [auditoria do legado](docs/auditori
 
 ---
 
+## D13. Erros, logs e configuração
+
+**Erros.** As respostas de erro mantêm o **formato** do legado (`{ "erro": ... }` com os mesmos campos auxiliares), não os seus defeitos:
+- rota inexistente → 404 `{ erro, caminho }`; método diferente de GET → 405 `{ erro, metodo_recebido }`, idênticos ao gabarito;
+- erro inesperado → 500 `{ erro: "Erro interno", id_requisicao }`. O legado devolvia a mensagem da exceção ao cliente; aqui o detalhe vai só para o log, e o `id_requisicao` liga a resposta à linha do log;
+- `/health` com o banco fora do ar responde **503** ("serviço indisponível") em vez do 500 do legado, que indica defeito da própria API. O corpo mantém o formato, mas o `detalhe` passa a ser uma frase fixa: o legado repassava a mensagem do driver do banco.
+
+**Rastreio.** Toda resposta leva `x-request-id` (reaproveitado se o cliente enviar um) e `x-content-type-options: nosniff`. Barra final na URL é aceita, como no legado.
+
+**Logs.** JSON estruturado com pino (uma linha por requisição, com id, rota, status e tempo), cabeçalhos de autenticação e cookies omitidos. `LOG_FORMATO=legivel` deixa o log colorido para desenvolvimento.
+
+**Configuração.** Variáveis de ambiente com os **mesmos nomes do legado** (`PGR_DB_*`), validadas com zod na subida: se algo estiver errado, a API lista todos os problemas e não sobe. A senha do banco é obrigatória e não tem valor padrão no código (o legado tinha a senha escrita no fonte). Porta padrão 3000. O pool de conexões é reaproveitado (o legado abria uma conexão nova por consulta) e limitado por `PGR_DB_POOL_MAX`, com tempo máximo de 15 s por consulta.
+
+---
+
 ## Próximas decisões
 
 Registradas ao longo da construção, nas fases indicadas no [plano de entrega](docs/PLANO-DE-ENTREGA.md):
 
-- **D13. Tratamento de erros, logs e configuração** (fase 1).
 - **D14. Estratégia de consulta por rota e índices** (fase 3).
 - **Paginação:** adicionar ou não, mantendo os limites atuais como padrão.
 - **Código morto do legado:** o destino das regras calculadas e nunca exibidas.

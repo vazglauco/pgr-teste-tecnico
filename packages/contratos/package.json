@@ -1,0 +1,15 @@
+{
+  "name": "@cr-digital/contratos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tipos das respostas da API do CR Digital, compartilhados entre API e interface",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}

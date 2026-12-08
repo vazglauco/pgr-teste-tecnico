@@ -1,0 +1,13 @@
+node_modules
+dist
+coverage
+legado
+sql
+scripts
+docs/use-cases.md
+docs/auditoria/baseline
+README.md
+docker-compose.yml
+package-lock.json
+DECISOES.md
+docs
