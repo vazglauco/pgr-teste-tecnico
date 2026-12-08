@@ -1,0 +1,13 @@
+# Dependências e builds
+node_modules/
+dist/
+coverage/
+
+# Build do legado (.NET)
+bin/
+obj/
+
+# Ambiente local
+.env
+.env.*
+!.env.example
