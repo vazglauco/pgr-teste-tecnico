@@ -1,0 +1,609 @@
+{
+  "medidoEm": "2026-12-08T17:58:45.780Z",
+  "cenarioPedido": "todos",
+  "repeticoes": 20,
+  "aquecimento": 3,
+  "timeout_ms": 120000,
+  "maquina": {
+    "plataforma": "Windows_NT 10.0.26300 x64",
+    "node": "v24.19.0",
+    "cpu": "Intel(R) Core(TM) i7-8565U CPU @ 1.80GHz",
+    "nucleos_logicos": 8,
+    "memoria_total_gb": 15.9,
+    "memoria_livre_gb_no_inicio": 8.3,
+    "observacao": "Cliente, legado, API nova e Postgres (Docker) rodam na mesma máquina."
+  },
+  "api_nova": {
+    "pool_max": 10
+  },
+  "cenarios": {
+    "legado-sem-indices": {
+      "base": "http://localhost:3300",
+      "indices_no_banco": 0,
+      "sequencial": [
+        {
+          "nome": "health",
+          "url": "/health",
+          "erros": 0,
+          "mediana_ms": 17.4,
+          "p95_ms": 28.4,
+          "consultas_sql": null,
+          "tempo_ms_servidor": null
+        },
+        {
+          "nome": "reunioes",
+          "url": "/api/reunioes",
+          "erros": 0,
+          "mediana_ms": 852.5,
+          "p95_ms": 911.5,
+          "consultas_sql": 61,
+          "tempo_ms_servidor": 916
+        },
+        {
+          "nome": "reunioes-planta1",
+          "url": "/api/reunioes?plantaId=1",
+          "erros": 0,
+          "mediana_ms": 853.9,
+          "p95_ms": 938.9,
+          "consultas_sql": 61,
+          "tempo_ms_servidor": 788
+        },
+        {
+          "nome": "reunioes-n5-turnoC",
+          "url": "/api/reunioes?nivel=N5&turno=C",
+          "erros": 0,
+          "mediana_ms": 858.3,
+          "p95_ms": 968.1,
+          "consultas_sql": 61,
+          "tempo_ms_servidor": 849
+        },
+        {
+          "nome": "resumo-1",
+          "url": "/api/reunioes/1/resumo",
+          "erros": 0,
+          "mediana_ms": 390.5,
+          "p95_ms": 451.6,
+          "consultas_sql": 28,
+          "tempo_ms_servidor": 370
+        },
+        {
+          "nome": "resumo-106",
+          "url": "/api/reunioes/106/resumo",
+          "erros": 0,
+          "mediana_ms": 478.6,
+          "p95_ms": 612,
+          "consultas_sql": 33,
+          "tempo_ms_servidor": 472
+        },
+        {
+          "nome": "dashboard-1",
+          "url": "/api/dashboard/1",
+          "erros": 0,
+          "mediana_ms": 1368.6,
+          "p95_ms": 1467,
+          "consultas_sql": 96,
+          "tempo_ms_servidor": 1417
+        },
+        {
+          "nome": "dashboard-1-dias30",
+          "url": "/api/dashboard/1?dias=30",
+          "erros": 0,
+          "mediana_ms": 3975,
+          "p95_ms": 4205.2,
+          "consultas_sql": 272,
+          "tempo_ms_servidor": 4001
+        },
+        {
+          "nome": "piaps",
+          "url": "/api/piaps",
+          "erros": 0,
+          "mediana_ms": 693.7,
+          "p95_ms": 769.6,
+          "consultas_sql": 45,
+          "tempo_ms_servidor": 711
+        },
+        {
+          "nome": "piaps-aberto-top3",
+          "url": "/api/piaps?status=ABERTO&top3=true",
+          "erros": 0,
+          "mediana_ms": 685.7,
+          "p95_ms": 768.9,
+          "consultas_sql": 44,
+          "tempo_ms_servidor": 645
+        },
+        {
+          "nome": "escalonamentos",
+          "url": "/api/escalonamentos",
+          "erros": 0,
+          "mediana_ms": 289.9,
+          "p95_ms": 358,
+          "consultas_sql": 20,
+          "tempo_ms_servidor": 247
+        },
+        {
+          "nome": "escalonamentos-n3",
+          "url": "/api/escalonamentos?nivelOrigem=N3",
+          "erros": 0,
+          "mediana_ms": 362.5,
+          "p95_ms": 763.6,
+          "consultas_sql": 24,
+          "tempo_ms_servidor": 338
+        }
+      ],
+      "concorrencia": [
+        {
+          "url": "/api/dashboard/1",
+          "simultaneas": 10,
+          "time_wait_antes": 285,
+          "espera_portas_s": 114,
+          "time_wait_depois": 1059,
+          "ok": 10,
+          "erros": 0,
+          "timeouts": 0,
+          "status_erros": [],
+          "amostra_erro": null,
+          "total_ms": 5891.3,
+          "mediana_ms": 4448.2,
+          "p95_ms": 5888.9,
+          "vazao_rps": 1.7
+        },
+        {
+          "url": "/api/dashboard/1",
+          "simultaneas": 50,
+          "time_wait_antes": 446,
+          "espera_portas_s": 117,
+          "time_wait_depois": 4937,
+          "ok": 50,
+          "erros": 0,
+          "timeouts": 0,
+          "status_erros": [],
+          "amostra_erro": null,
+          "total_ms": 25742.4,
+          "mediana_ms": 15882.2,
+          "p95_ms": 24421.3,
+          "vazao_rps": 1.9
+        },
+        {
+          "url": "/api/dashboard/1",
+          "simultaneas": 150,
+          "time_wait_antes": 130,
+          "espera_portas_s": 118,
+          "time_wait_depois": 14636,
+          "ok": 150,
+          "erros": 0,
+          "timeouts": 0,
+          "status_erros": [],
+          "amostra_erro": null,
+          "total_ms": 74035,
+          "mediana_ms": 43834.3,
+          "p95_ms": 73694.7,
+          "vazao_rps": 2
+        },
+        {
+          "url": "/api/reunioes",
+          "simultaneas": 50,
+          "time_wait_antes": 10,
+          "espera_portas_s": 120,
+          "time_wait_depois": 3150,
+          "ok": 50,
+          "erros": 0,
+          "timeouts": 0,
+          "status_erros": [],
+          "amostra_erro": null,
+          "total_ms": 14839.3,
+          "mediana_ms": 7823.7,
+          "p95_ms": 14812.1,
+          "vazao_rps": 3.4
+        },
+        {
+          "url": "/api/reunioes",
+          "simultaneas": 150,
+          "time_wait_antes": 340,
+          "espera_portas_s": 117,
+          "time_wait_depois": 9346,
+          "ok": 150,
+          "erros": 0,
+          "timeouts": 0,
+          "status_erros": [],
+          "amostra_erro": null,
+          "total_ms": 42286.5,
+          "mediana_ms": 22132.9,
+          "p95_ms": 42157,
+          "vazao_rps": 3.5
+        }
+      ]
+    },
+    "legado-com-indices": {
+      "base": "http://localhost:3300",
+      "indices_no_banco": 9,
+      "sequencial": [
+        {
+          "nome": "health",
+          "url": "/health",
+          "erros": 0,
+          "mediana_ms": 17.9,
+          "p95_ms": 31.3,
+          "consultas_sql": null,
+          "tempo_ms_servidor": null
+        },
+        {
+          "nome": "reunioes",
+          "url": "/api/reunioes",
+          "erros": 0,
+          "mediana_ms": 759.3,
+          "p95_ms": 801.7,
+          "consultas_sql": 61,
+          "tempo_ms_servidor": 734
+        },
+        {
+          "nome": "reunioes-planta1",
+          "url": "/api/reunioes?plantaId=1",
+          "erros": 0,
+          "mediana_ms": 798.5,
+          "p95_ms": 889.6,
+          "consultas_sql": 61,
+          "tempo_ms_servidor": 759
+        },
+        {
+          "nome": "reunioes-n5-turnoC",
+          "url": "/api/reunioes?nivel=N5&turno=C",
+          "erros": 0,
+          "mediana_ms": 794.9,
+          "p95_ms": 854.6,
+          "consultas_sql": 61,
+          "tempo_ms_servidor": 757
+        },
+        {
+          "nome": "resumo-1",
+          "url": "/api/reunioes/1/resumo",
+          "erros": 0,
+          "mediana_ms": 383.7,
+          "p95_ms": 462.2,
+          "consultas_sql": 28,
+          "tempo_ms_servidor": 337
+        },
+        {
+          "nome": "resumo-106",
+          "url": "/api/reunioes/106/resumo",
+          "erros": 0,
+          "mediana_ms": 435.2,
+          "p95_ms": 481.4,
+          "consultas_sql": 33,
+          "tempo_ms_servidor": 417
+        },
+        {
+          "nome": "dashboard-1",
+          "url": "/api/dashboard/1",
+          "erros": 0,
+          "mediana_ms": 1360.5,
+          "p95_ms": 1541.2,
+          "consultas_sql": 96,
+          "tempo_ms_servidor": 1248
+        },
+        {
+          "nome": "dashboard-1-dias30",
+          "url": "/api/dashboard/1?dias=30",
+          "erros": 0,
+          "mediana_ms": 3703.4,
+          "p95_ms": 4037.8,
+          "consultas_sql": 272,
+          "tempo_ms_servidor": 3596
+        },
+        {
+          "nome": "piaps",
+          "url": "/api/piaps",
+          "erros": 0,
+          "mediana_ms": 661.8,
+          "p95_ms": 730.1,
+          "consultas_sql": 45,
+          "tempo_ms_servidor": 593
+        },
+        {
+          "nome": "piaps-aberto-top3",
+          "url": "/api/piaps?status=ABERTO&top3=true",
+          "erros": 0,
+          "mediana_ms": 623.9,
+          "p95_ms": 723.3,
+          "consultas_sql": 44,
+          "tempo_ms_servidor": 675
+        },
+        {
+          "nome": "escalonamentos",
+          "url": "/api/escalonamentos",
+          "erros": 0,
+          "mediana_ms": 279.1,
+          "p95_ms": 298.1,
+          "consultas_sql": 20,
+          "tempo_ms_servidor": 272
+        },
+        {
+          "nome": "escalonamentos-n3",
+          "url": "/api/escalonamentos?nivelOrigem=N3",
+          "erros": 0,
+          "mediana_ms": 320.2,
+          "p95_ms": 366,
+          "consultas_sql": 24,
+          "tempo_ms_servidor": 341
+        }
+      ],
+      "concorrencia": [
+        {
+          "url": "/api/dashboard/1",
+          "simultaneas": 10,
+          "time_wait_antes": 466,
+          "espera_portas_s": 113,
+          "time_wait_depois": 1083,
+          "ok": 10,
+          "erros": 0,
+          "timeouts": 0,
+          "status_erros": [],
+          "amostra_erro": null,
+          "total_ms": 5442.6,
+          "mediana_ms": 4244.6,
+          "p95_ms": 5441.4,
+          "vazao_rps": 1.8
+        },
+        {
+          "url": "/api/dashboard/1",
+          "simultaneas": 50,
+          "time_wait_antes": 458,
+          "espera_portas_s": 117,
+          "time_wait_depois": 4938,
+          "ok": 50,
+          "erros": 0,
+          "timeouts": 0,
+          "status_erros": [],
+          "amostra_erro": null,
+          "total_ms": 24133.1,
+          "mediana_ms": 13990.8,
+          "p95_ms": 22734.8,
+          "vazao_rps": 2.1
+        },
+        {
+          "url": "/api/dashboard/1",
+          "simultaneas": 150,
+          "time_wait_antes": 272,
+          "espera_portas_s": 118,
+          "time_wait_depois": 14618,
+          "ok": 150,
+          "erros": 0,
+          "timeouts": 0,
+          "status_erros": [],
+          "amostra_erro": null,
+          "total_ms": 72563.2,
+          "mediana_ms": 44098.9,
+          "p95_ms": 71114,
+          "vazao_rps": 2.1
+        },
+        {
+          "url": "/api/reunioes",
+          "simultaneas": 50,
+          "time_wait_antes": 27,
+          "espera_portas_s": 121,
+          "time_wait_depois": 3149,
+          "ok": 50,
+          "erros": 0,
+          "timeouts": 0,
+          "status_erros": [],
+          "amostra_erro": null,
+          "total_ms": 12941.1,
+          "mediana_ms": 6085.5,
+          "p95_ms": 12865.4,
+          "vazao_rps": 3.9
+        },
+        {
+          "url": "/api/reunioes",
+          "simultaneas": 150,
+          "time_wait_antes": 392,
+          "espera_portas_s": 117,
+          "time_wait_depois": 9345,
+          "ok": 150,
+          "erros": 0,
+          "timeouts": 0,
+          "status_erros": [],
+          "amostra_erro": null,
+          "total_ms": 43540.9,
+          "mediana_ms": 22401.7,
+          "p95_ms": 43398.8,
+          "vazao_rps": 3.4
+        }
+      ]
+    },
+    "api-nova": {
+      "base": "http://localhost:3010",
+      "indices_no_banco": 9,
+      "sequencial": [
+        {
+          "nome": "health",
+          "url": "/health",
+          "erros": 0,
+          "mediana_ms": 16.1,
+          "p95_ms": 17,
+          "consultas_sql": null,
+          "tempo_ms_servidor": null
+        },
+        {
+          "nome": "reunioes",
+          "url": "/api/reunioes",
+          "erros": 0,
+          "mediana_ms": 15.7,
+          "p95_ms": 17.1,
+          "consultas_sql": 1,
+          "tempo_ms_servidor": 4
+        },
+        {
+          "nome": "reunioes-planta1",
+          "url": "/api/reunioes?plantaId=1",
+          "erros": 0,
+          "mediana_ms": 16,
+          "p95_ms": 20.7,
+          "consultas_sql": 1,
+          "tempo_ms_servidor": 6
+        },
+        {
+          "nome": "reunioes-n5-turnoC",
+          "url": "/api/reunioes?nivel=N5&turno=C",
+          "erros": 0,
+          "mediana_ms": 16.3,
+          "p95_ms": 21.7,
+          "consultas_sql": 1,
+          "tempo_ms_servidor": 4
+        },
+        {
+          "nome": "resumo-1",
+          "url": "/api/reunioes/1/resumo",
+          "erros": 0,
+          "mediana_ms": 15.7,
+          "p95_ms": 24,
+          "consultas_sql": 1,
+          "tempo_ms_servidor": 6
+        },
+        {
+          "nome": "resumo-106",
+          "url": "/api/reunioes/106/resumo",
+          "erros": 0,
+          "mediana_ms": 16,
+          "p95_ms": 19.5,
+          "consultas_sql": 1,
+          "tempo_ms_servidor": 8
+        },
+        {
+          "nome": "dashboard-1",
+          "url": "/api/dashboard/1",
+          "erros": 0,
+          "mediana_ms": 16.4,
+          "p95_ms": 22.8,
+          "consultas_sql": 2,
+          "tempo_ms_servidor": 7
+        },
+        {
+          "nome": "dashboard-1-dias30",
+          "url": "/api/dashboard/1?dias=30",
+          "erros": 0,
+          "mediana_ms": 15.8,
+          "p95_ms": 17.2,
+          "consultas_sql": 2,
+          "tempo_ms_servidor": 7
+        },
+        {
+          "nome": "piaps",
+          "url": "/api/piaps",
+          "erros": 0,
+          "mediana_ms": 16,
+          "p95_ms": 17.9,
+          "consultas_sql": 1,
+          "tempo_ms_servidor": 3
+        },
+        {
+          "nome": "piaps-aberto-top3",
+          "url": "/api/piaps?status=ABERTO&top3=true",
+          "erros": 0,
+          "mediana_ms": 15.8,
+          "p95_ms": 24.8,
+          "consultas_sql": 1,
+          "tempo_ms_servidor": 6
+        },
+        {
+          "nome": "escalonamentos",
+          "url": "/api/escalonamentos",
+          "erros": 0,
+          "mediana_ms": 15.9,
+          "p95_ms": 17.7,
+          "consultas_sql": 1,
+          "tempo_ms_servidor": 6
+        },
+        {
+          "nome": "escalonamentos-n3",
+          "url": "/api/escalonamentos?nivelOrigem=N3",
+          "erros": 0,
+          "mediana_ms": 27.8,
+          "p95_ms": 46.4,
+          "consultas_sql": 1,
+          "tempo_ms_servidor": 18
+        }
+      ],
+      "concorrencia": [
+        {
+          "url": "/api/dashboard/1",
+          "simultaneas": 10,
+          "time_wait_antes": 19,
+          "espera_portas_s": 115,
+          "time_wait_depois": 19,
+          "ok": 10,
+          "erros": 0,
+          "timeouts": 0,
+          "status_erros": [],
+          "amostra_erro": null,
+          "total_ms": 73.8,
+          "mediana_ms": 65.7,
+          "p95_ms": 72.9,
+          "vazao_rps": 135.5
+        },
+        {
+          "url": "/api/dashboard/1",
+          "simultaneas": 50,
+          "time_wait_antes": 19,
+          "espera_portas_s": 0,
+          "time_wait_depois": 19,
+          "ok": 50,
+          "erros": 0,
+          "timeouts": 0,
+          "status_erros": [],
+          "amostra_erro": null,
+          "total_ms": 110.9,
+          "mediana_ms": 84.5,
+          "p95_ms": 105.9,
+          "vazao_rps": 451
+        },
+        {
+          "url": "/api/dashboard/1",
+          "simultaneas": 150,
+          "time_wait_antes": 19,
+          "espera_portas_s": 0,
+          "time_wait_depois": 19,
+          "ok": 150,
+          "erros": 0,
+          "timeouts": 0,
+          "status_erros": [],
+          "amostra_erro": null,
+          "total_ms": 385.6,
+          "mediana_ms": 260.2,
+          "p95_ms": 356.6,
+          "vazao_rps": 389
+        },
+        {
+          "url": "/api/reunioes",
+          "simultaneas": 50,
+          "time_wait_antes": 19,
+          "espera_portas_s": 0,
+          "time_wait_depois": 17,
+          "ok": 50,
+          "erros": 0,
+          "timeouts": 0,
+          "status_erros": [],
+          "amostra_erro": null,
+          "total_ms": 62.5,
+          "mediana_ms": 43.4,
+          "p95_ms": 60.1,
+          "vazao_rps": 800.3
+        },
+        {
+          "url": "/api/reunioes",
+          "simultaneas": 150,
+          "time_wait_antes": 17,
+          "espera_portas_s": 0,
+          "time_wait_depois": 17,
+          "ok": 150,
+          "erros": 0,
+          "timeouts": 0,
+          "status_erros": [],
+          "amostra_erro": null,
+          "total_ms": 210.2,
+          "mediana_ms": 143.8,
+          "p95_ms": 189.5,
+          "vazao_rps": 713.5
+        }
+      ]
+    }
+  }
+}

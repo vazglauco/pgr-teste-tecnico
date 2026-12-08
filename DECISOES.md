@@ -294,10 +294,48 @@ São só as documentadas: o semáforo do OEE entre 75% e 85% no resumo (D2: a me
 
 ---
 
+## D16. Resultado de desempenho
+
+**Contexto.** A fase 4 mede o legado e a API nova lado a lado, com o mesmo script (`npm run desempenho`, em `docs/desempenho/`), no mesmo banco e na mesma máquina. Como os índices da D15 estão no banco que o legado também usa, o legado foi medido duas vezes: **sem os índices** (como foi entregue) e **com os índices**. Assim se separa o que vem dos índices do que vem de pool de conexões e fim do N+1. Ressalvas: cliente, legado, API nova e Postgres (Docker) rodam na mesma máquina (Core i7-8565U, 8 núcleos lógicos, 15,9 GB), o pool da API nova é de 10 conexões, e a execução final não teve erro nem timeout (sobre a primeira tentativa, veja o último item abaixo). O arquivo completo está em `docs/desempenho/resultados/2026-12-08T17-58-45-780Z.json`.
+
+**Sequencial** (20 chamadas depois de 3 de aquecimento; mediana / p95 em ms do ponto de vista do cliente, e consultas SQL):
+
+| Rota | Legado original | Legado + índices | API nova |
+|---|---|---|---|
+| `/api/reunioes` | 853 / 912, 61 | 759 / 802, 61 | 15,7 / 17,1, 1 |
+| `/api/reunioes/1/resumo` | 391 / 452, 28 | 384 / 462, 28 | 15,7 / 24,0, 1 |
+| `/api/reunioes/106/resumo` | 479 / 612, 33 | 435 / 481, 33 | 16,0 / 19,5, 1 |
+| `/api/dashboard/1` (10 fotos) | 1.369 / 1.467, 96 | 1.361 / 1.541, 96 | 16,4 / 22,8, 2 |
+| `/api/dashboard/1?dias=30` | 3.975 / 4.205, 272 | 3.703 / 4.038, 272 | 15,8 / 17,2, 2 |
+| `/api/piaps` | 694 / 770, 45 | 662 / 730, 45 | 16,0 / 17,9, 1 |
+| `/api/escalonamentos` | 290 / 358, 20 | 279 / 298, 20 | 15,9 / 17,7, 1 |
+
+(As demais variações de filtro, na tabela do README de `docs/desempenho/`, seguem o mesmo padrão.) O piso de ~16 ms da API nova é do cliente e do sistema: o `/health` também dá 16 ms; o `tempo_ms` informado pela API é de 3 a 8 ms nessas rotas.
+
+**Concorrência** (erros / tempo até a última resposta em ms / p95 em ms / respostas por segundo):
+
+| Cenário | Legado original | Legado + índices | API nova |
+|---|---|---|---|
+| painel × 10 | 0 / 5.891 / 5.889 / 1,7 | 0 / 5.443 / 5.441 / 1,8 | 0 / 74 / 73 / 135,5 |
+| painel × 50 | 0 / 25.742 / 24.421 / 1,9 | 0 / 24.133 / 22.734 / 2,1 | 0 / 111 / 106 / 451,0 |
+| painel × 150 | 0 / 74.035 / 73.695 / 2,0 | 0 / 72.563 / 71.114 / 2,1 | 0 / 386 / 357 / 389,0 |
+| lista de reuniões × 50 | 0 / 14.839 / 14.812 / 3,4 | 0 / 12.941 / 12.865 / 3,9 | 0 / 63 / 60 / 800,3 |
+| lista de reuniões × 150 | 0 / 42.287 / 42.157 / 3,5 | 0 / 43.541 / 43.399 / 3,4 | 0 / 210 / 190 / 713,5 |
+
+**O que os números mostram.**
+- Os índices, sozinhos, mudam pouco o legado: de 0% a 11% na mediana sequencial e de 0% a 10% na carga (diferença dentro da variação entre execuções, de cerca de 10%). O legado gasta o tempo abrindo uma conexão por consulta (auditoria, seção 3), e o banco, mesmo sem índices, responde cada consulta em poucos milissegundos nesta massa.
+- Quase todo o ganho vem de pool de conexões e do fim do N+1: de 20–272 consultas para 1–2 por rota, e de 280–3.975 ms para ~16 ms vistos pelo cliente (3 a 8 ms medidos pela API).
+- Capacidade: o legado atende cerca de 2 painéis por segundo e 3,5 listas de reuniões por segundo, nos dois cenários de banco, e a fila cresce em linha reta com o número de pessoas (150 painéis: 74 s para a última). A API nova atende 389 a 451 painéis por segundo e 714 a 800 listas por segundo, e a última das 150 respostas chega em 0,2 a 0,4 s: cerca de 200 vezes mais telas por segundo.
+- Os índices continuam necessários para o crescimento da base (D15 mostra as varreduras de tabela inteira que eles evitam); nesta massa, o efeito aparece no `EXPLAIN`, não no tempo de ponta a ponta.
+- O legado também tem um modo de falha que o tempo não mostra: uma carga de 150 painéis abre ~14.400 conexões e esgota as portas do Windows (~8.000 sockets em `TIME_WAIT`); na primeira tentativa, sem pausa entre as cargas, as requisições seguintes falharam com "Failed to connect to 127.0.0.1:55432". O script agora espera as portas liberarem antes de cada carga, e a execução final ficou sem erros.
+
+**Consequência.** A meta do plano (um número fixo de consultas e capacidade sem fila nas cargas da auditoria) está cumprida e medida; o resultado pode ser refeito com `npm run desempenho`.
+
+---
+
 ## Próximas decisões
 
 Registradas ao longo da construção, nas fases indicadas no [plano de entrega](docs/PLANO-DE-ENTREGA.md):
 
 - **Paginação:** adicionar ou não, mantendo os limites atuais como padrão.
 - **Código morto do legado:** o destino das regras calculadas e nunca exibidas.
-- **Resultado de desempenho:** antes × depois medido (fase 4).
