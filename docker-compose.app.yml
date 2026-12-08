@@ -1,0 +1,101 @@
+# Solução completa: banco, carga, migração, API e interface.
+#   docker compose -f docker-compose.app.yml up --build
+# Separado do docker-compose.yml original do enunciado (que não é alterado).
+# Portas e senha podem ser trocadas por variáveis de ambiente (veja o README).
+
+name: cr-digital
+
+x-banco: &banco
+  PGR_DB_HOST: banco
+  PGR_DB_PORT: '5432'
+  PGR_DB_NAME: pgr_teste
+  PGR_DB_USER: pgr_dev
+  PGR_DB_PASSWORD: ${PGR_DB_PASSWORD:-pgr_dev_password}
+
+services:
+  banco:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: pgr_teste
+      POSTGRES_USER: pgr_dev
+      POSTGRES_PASSWORD: ${PGR_DB_PASSWORD:-pgr_dev_password}
+    ports:
+      - '${APP_DB_PORT:-55433}:5432'
+    volumes:
+      - cr_digital_dados:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U pgr_dev -d pgr_teste']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # Aplica sql/schema.sql e carrega sql/dados/*.csv (mesmas colunas de scripts/carga.sh).
+  # Se a tabela reuniao já tiver linhas, não faz nada.
+  carga:
+    image: postgres:16-alpine
+    depends_on:
+      banco:
+        condition: service_healthy
+    environment:
+      PGHOST: banco
+      PGPORT: '5432'
+      PGDATABASE: pgr_teste
+      PGUSER: pgr_dev
+      PGPASSWORD: ${PGR_DB_PASSWORD:-pgr_dev_password}
+    volumes:
+      - ./sql:/sql:ro
+      - ./docker/carga.sh:/carga.sh:ro
+    entrypoint: ['sh', '/carga.sh']
+    restart: 'no'
+
+  # Índices (node dist/migrar.js), com a mesma imagem da API.
+  migrar:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    image: cr-digital-api
+    command: ['node', 'dist/migrar.js']
+    environment: *banco
+    depends_on:
+      carga:
+        condition: service_completed_successfully
+    restart: 'no'
+
+  api:
+    image: cr-digital-api
+    environment:
+      <<: *banco
+      PORT: '3000'
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      LOG_FORMATO: json
+    ports:
+      - '${API_PORT:-3000}:3000'
+    depends_on:
+      migrar:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    image: cr-digital-web
+    ports:
+      - '${WEB_PORT:-8080}:80'
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  cr_digital_dados:

@@ -83,7 +83,7 @@ describe('GET /api/dashboard/:plantaId', () => {
       }
     });
 
-    it('o OEE aparece nos dias em que foi medido (no legado sumia em 80% dos dias)', async () => {
+    it('o OEE aparece nos dias em que foi medido (no legado, o indicador sumia em 2,2% dos dias)', async () => {
       const { corpo } = await chamar<RespostaDashboard>(app, '/api/dashboard/1');
       const dia30 = (r: RespostaDashboard): Snapshot => r.snapshots.find((s) => s.periodo === '2026-12-30')!;
 

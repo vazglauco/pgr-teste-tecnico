@@ -1,0 +1,16 @@
+# O contexto de build é a raiz do repositório (por causa dos workspaces).
+# Fica de fora o que não entra em nenhuma imagem ou é refeito dentro dela.
+**/node_modules
+**/dist
+**/coverage
+.git
+.claude
+.env
+.env.*
+!.env.example
+legado
+scripts
+docs
+*.md
+**/*.tsbuildinfo
+**/.DS_Store

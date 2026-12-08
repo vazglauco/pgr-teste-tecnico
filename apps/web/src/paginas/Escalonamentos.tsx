@@ -47,7 +47,8 @@ export function Escalonamentos() {
         {(dados) => (
           <>
             <p className="mb-2 text-sm text-tinta-suave">
-              {pluralizar(dados.itens.length, 'escalonamento', 'escalonamentos')}.
+              {pluralizar(dados.itens.length, 'escalonamento', 'escalonamentos')}. A API devolve no máximo 15
+              por consulta, sem paginação.
             </p>
             <ul className="space-y-3">
               {dados.itens.map((e) => (

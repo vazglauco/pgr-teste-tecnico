@@ -13,7 +13,7 @@ Cada commit deixa o projeto **funcionando** (compila e os testes passam). As men
 | 0 | `chore: importa material original do teste técnico`<br>`docs: auditoria do legado, decisões e plano de entrega` | O material da empresa intacto; depois, o problema entendido e as escolhas registradas, antes de qualquer código |
 | 1 | `feat: fundação do monorepo e da API` | API de pé, banco conectado, erros tratados, testes de integração prontos |
 | 2 | `feat: regras de negócio com testes unitários` | Regras como funções puras, todas testadas |
-| 3 | `feat: rotas de consulta otimizadas` | As 5 rotas com SQL otimizado, índices e testes de contrato |
+| 3 | `feat: rotas de consulta otimizadas` | As 5 rotas de consulta com SQL otimizado (o `/health`, sexta rota, veio na fase 1), índices e testes de contrato |
 | 4 | `perf: comparação de desempenho com o legado` | Antes × depois medido |
 | 5 | `feat: interface web` | As telas em React consumindo a API |
 | 6 | `build: docker compose e README` | Tudo sobe com um comando e passa numa auditoria independente |
@@ -79,14 +79,14 @@ Cada rota com a consulta, os índices (como migração), o teste de integração
 | Rota | Legado → meta |
 |---|---|
 | `GET /api/reunioes` | 61 → 1 consulta |
-| `GET /api/reunioes/:id/resumo` | 28–33 → 1 a 2 |
+| `GET /api/reunioes/:id/resumo` | 24–33 → 1 a 2 |
 | `GET /api/piaps` | 45 → 1 |
-| `GET /api/escalonamentos` | 20–28 → 1 |
+| `GET /api/escalonamentos` | 16–29 → 1 |
 | `GET /api/dashboard/:plantaId` (D4, D5, D6) | 96–272 → 2 |
 
 `DECISOES.md`: **D15**, como cada rota foi resolvida, os índices criados e o `EXPLAIN` antes e depois.
 
-**Pronto quando:** as 5 rotas passam nos testes de contrato, e as únicas diferenças de valor em relação ao legado são as documentadas.
+**Pronto quando:** as 5 rotas de consulta passam nos testes de contrato, e as únicas diferenças de valor em relação ao legado são as documentadas.
 
 ---
 
@@ -137,3 +137,4 @@ Cada rota com a consulta, os índices (como migração), o teste de integração
 - Cada commit compila e passa nos testes que já existem.
 - Toda mudança de comportamento em relação ao legado aponta para a decisão que a justifica.
 - O material original da empresa (`legado/`, `sql/`, `scripts/`, `docker-compose.yml`, `docs/use-cases.md`) não é alterado.
+- Cada fase foi commitada ao ser concluída, depois de revisada e com os testes passando. Todo o trabalho aconteceu em um único dia, por isso as datas dos commits são próximas.

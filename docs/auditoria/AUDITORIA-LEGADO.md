@@ -104,6 +104,8 @@ Medido com 20 chamadas seguidas por rota (mediana e pior caso entre as 95% mais 
 | Trilha de escalonamentos | 20 a 28 | 347 ms | 498 ms | 15% |
 | Respostas de erro (400/404) | 0 a 1 | 12 a 26 ms | 34 ms | — |
 
+A tabela mediu URLs específicas. Outras URLs da mesma rota variam: de 24 a 33 consultas no resumo e de 16 a 29 em escalonamentos.
+
 Três observações:
 
 - **O painel é a pior tela.** Para cada "foto do dia", ele busca as medições daquele dia e, para cada medição, busca a meta separadamente. Em 10 fotos, são até 80 buscas de meta.

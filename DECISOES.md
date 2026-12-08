@@ -17,6 +17,8 @@ As decisões partem do que foi descoberto na [auditoria do legado](docs/auditori
 
 **Escolha.** Formato fixo, valores corrigidos. Cada correção está listada neste documento e coberta por teste.
 
+**Escopo.** Substituir a aplicação de referência é cobrir as seis rotas de leitura do legado e a interface sobre elas. Os itens de `docs/use-cases.md` que o legado não expõe ficaram fora (lista no README, seção "Escopo").
+
 **Consequência.** Os testes de contrato comparam a **estrutura** de cada resposta com o gabarito salvo do legado (`docs/auditoria/baseline/respostas/`). Os **valores** são comparados um a um, menos onde uma correção documentada justifica a diferença.
 
 ---
@@ -121,7 +123,7 @@ As decisões partem do que foi descoberto na [auditoria do legado](docs/auditori
 - *Query builder tipado (Kysely):* escreve SQL de verdade, em código TypeScript, com o compilador conferindo nomes de tabelas, colunas e o tipo de cada resultado.
 
 **Por que não ORM.**
-1. **O ORM esconde a consulta, e a consulta é justamente o que está sendo avaliado.** Num teste sobre eliminar consultas ruins, o avaliador precisa ver o SQL que vai para o banco.
+1. **O ORM esconde a consulta, e a consulta é justamente o que está sendo avaliado.** Num teste sobre eliminar consultas ruins, o SQL precisa ficar explícito no código, e não escondido atrás de relacionamentos do ORM.
 2. **O ORM incentiva o mesmo erro do legado.** Navegar por relacionamentos (`reuniao.participantes`, `piap.comentarios`) do jeito mais natural do ORM gera várias consultas por requisição. Evitar isso exige conhecer a fundo o que o ORM faz por baixo, e então já não há ganho em usá-lo.
 3. **As consultas necessárias não cabem bem num ORM.** "A mais recente de cada indicador por dia" (`DISTINCT ON`), agregar listas em JSON dentro de uma consulta (`json_agg`), `LATERAL` e a escolha de meta por prioridade obrigariam a escrever SQL cru dentro do ORM, perdendo a tipagem que justificaria usá-lo.
 4. **O banco é legado e não pode mudar.** Comentário polimórfico sem chave estrangeira e números guardados como texto atrapalham o mapeamento de um ORM, que pressupõe um modelo bem formado.
@@ -183,6 +185,13 @@ As decisões partem do que foi descoberto na [auditoria do legado](docs/auditori
 
 **Por quê.** Quem avalia roda a solução inteira sem instalar Node nem configurar nada além do Docker, que o teste já exige.
 
+**Como ficou (`docker-compose.app.yml`).** Serviços `banco`, `carga`, `migrar`, `api` e `web`, nessa ordem, cada um esperando o anterior ficar saudável ou terminar com sucesso.
+- **Porta do banco 55433** no host (`APP_DB_PORT`), para não colidir com o banco do enunciado (55432), que pode estar rodando ao mesmo tempo. API na 3000 (`API_PORT`) e interface na 8080 (`WEB_PORT`). Dentro da rede do compose tudo usa as portas padrão. O volume é próprio (`cr_digital_dados`): o banco do enunciado nunca é tocado.
+- **Carga idempotente e atômica** (`docker/carga.sh`): aplica o schema oficial (que já é `IF NOT EXISTS`) e, só se `reuniao` estiver vazia, faz `TRUNCATE` e todos os `COPY` (mesmas colunas de `scripts/carga.sh`) numa única transação; o `ANALYZE` vem depois. Subir de novo não recarrega os 33 MB de CSV, e uma carga interrompida no meio não deixa nada pela metade: a transação é desfeita e a próxima subida carrega tudo. É um script próprio porque o `scripts/carga.sh` do enunciado depende de Node e de `docker compose exec` no host, que não existem dentro de um container.
+- **Mesma imagem para migração e API:** `migrar` roda `node dist/migrar.js` e termina; a API só sobe depois (`service_completed_successfully`). A imagem final tem só dependências de produção e roda como usuário `node`.
+- **Senha por variável** (`PGR_DB_PASSWORD`), com o padrão do enunciado; nenhum segredo novo no repositório.
+- **Enunciado movido** para `docs/ENUNCIADO.md` (conteúdo intacto), para o `README.md` da raiz descrever a solução.
+
 ---
 
 ## D13. Erros, logs e configuração
@@ -191,6 +200,8 @@ As decisões partem do que foi descoberto na [auditoria do legado](docs/auditori
 - rota inexistente → 404 `{ erro, caminho }`; método diferente de GET → 405 `{ erro, metodo_recebido }`, idênticos ao gabarito;
 - erro inesperado → 500 `{ erro: "Erro interno", id_requisicao }`. O legado devolvia a mensagem da exceção ao cliente; aqui o detalhe vai só para o log, e o `id_requisicao` liga a resposta à linha do log;
 - `/health` com o banco fora do ar responde **503** ("serviço indisponível") em vez do 500 do legado, que indica defeito da própria API. O corpo mantém o formato, mas o `detalhe` passa a ser uma frase fixa: o legado repassava a mensagem do driver do banco.
+
+**Rotas de borda.** O legado roteia por `StartsWith`/`EndsWith`; a API nova casa a rota exata. Comportamento novo intencional, conferido com `curl` nas duas APIs: `/api/dashboard/` (legado 400 "ID de planta inválido", nova 404 "Rota não encontrada"), `/api/dashboard/1/extra` (legado 200, nova 404), `/api/reunioes//resumo` (legado 400, nova 404) e `/api/reunioes/1/x/resumo` (legado 200, nova 404). Também muda o campo `servico` do `/health`: `cr-digital-legado` vira `cr-digital-api`.
 
 **Rastreio.** Toda resposta leva `x-request-id` (reaproveitado se o cliente enviar um) e `x-content-type-options: nosniff`. Barra final na URL é aceita, como no legado.
 
@@ -227,9 +238,9 @@ Datas e horas saem do banco já como texto (`::text`), no formato do contrato; o
 | Rota | Consultas (legado → novo) | Como |
 |---|---|---|
 | `GET /api/reunioes` | 61 → **1** | Página de 12 reuniões; planta por `LEFT JOIN`; presença, problemas e planos por `LATERAL` (índices por `reuniao_id`). Os planos voltam como lista pequena (concluído, status) e `planoEstaEmAberto` decide quais estão abertos. |
-| `GET /api/reunioes/:id/resumo` | 28–33 → **1** | Uma linha de reunião com seis listas JSON (participantes, pilares, indicadores, planos com seus comentários, problemas com seus escalonamentos, comentários), cada uma por subconsulta correlacionada com índice. Semáforo por `calcularSemaforo` (D2). Reunião inexistente também custa 1 consulta, como no legado. |
+| `GET /api/reunioes/:id/resumo` | 24–33 → **1** | Uma linha de reunião com seis listas JSON (participantes, pilares, indicadores, planos com seus comentários, problemas com seus escalonamentos, comentários), cada uma por subconsulta correlacionada com índice. Semáforo por `calcularSemaforo` (D2). Reunião inexistente também custa 1 consulta, como no legado. |
 | `GET /api/piaps` | 45 → **1** | Página de 12; autor por `LEFT JOIN`; escalonamentos e os 5 comentários mais recentes (com o nome do autor) por `LATERAL`. |
-| `GET /api/escalonamentos` | 20–28 → **1** | Página de 15; o problema e o escalonamento anterior por `LEFT JOIN` na chave primária. A cadeia de saltos seguintes, que o legado percorria só para uma estatística em memória que ninguém lê, não é buscada. O número deixa de depender de quais telas foram abertas antes (era 28 ou 20). |
+| `GET /api/escalonamentos` | 16–29 → **1** | Página de 15; o problema e o escalonamento anterior por `LEFT JOIN` na chave primária. A cadeia de saltos seguintes, que o legado percorria só para uma estatística em memória que ninguém lê, não é buscada. O número deixa de depender de quais telas foram abertas antes (era 28 ou 20). |
 | `GET /api/dashboard/:plantaId` | 96 (10 fotos) e 272 (30 fotos) → **2** | (1) a planta, que decide o 404; (2) as N fotos, cada uma com, por `LATERAL`, a medição mais recente de cada indicador do dia (`DISTINCT ON (indicador_id)` ordenado por id decrescente, D4) e as metas do dia. `escolherMeta` aplica a regra do D5, `tendenciaDoSnapshot` lê a tendência e `kpisDoSnapshot` garante o formato (uma por indicador, na ordem do indicador). Uma só consulta não valeria o ganho: obrigaria a repetir a planta em cada foto e a tratar o caso sem fotos. |
 
 `consultas_sql` e `tempo_ms` vêm do contexto da requisição (AsyncLocalStorage aberto pelo middleware). Conferi que o contexto chega até a consulta com o Nest sobre Fastify e que requisições simultâneas não misturam as contagens (teste com 60 chamadas em paralelo), então o mecanismo não precisou mudar. Os testes de integração também confrontam o `consultas_sql` informado com o contador do `/health`, que conta o que o Postgres de fato recebeu.
@@ -254,7 +265,7 @@ Criados com `CREATE INDEX IF NOT EXISTS` pelo `Migrator` do Kysely, sem alterar 
 | `comentario (entidade_tipo, entidade_id, criado_em desc, id desc)` | comentários da reunião, do plano e do problema (os 5 mais recentes já saem na ordem) | 25.000 linhas |
 | `escalonamento (piap_id, id)` | escalonamentos de um problema | 13.223 linhas |
 | `dashboard_snapshot (planta_id, periodo desc, id desc)` | as N fotos mais recentes, sem ordenar | 12.000 linhas |
-| `indicador_valor (planta_id, periodo, indicador_id, id desc)` | medição mais recente por indicador no dia (`DISTINCT ON` sem ordenar) | 64.000 linhas por foto |
+| `indicador_valor (planta_id, periodo, indicador_id, id desc)` | medição mais recente por indicador no dia (`DISTINCT ON`: o índice restringe cada foto a cerca de 19 linhas, ordenadas em memória, custo desprezível) | 64.000 linhas por foto |
 | `meta_indicador (planta_id, periodo, indicador_id)` | metas do dia | 64.000 linhas por foto |
 | `reuniao (planta_id, nivel, id)` | filtro de planta e nível juntos, já na ordem de `id` | 20.000 linhas |
 
@@ -284,7 +295,7 @@ Os "antes" já são as consultas novas (uma só por rota) sem os índices; ou se
 | `/api/piaps` | 805 ms, 45 consultas | 34 ms | 4 ms |
 | `/api/escalonamentos` | 347 ms, 20–28 consultas | 4 ms | 4 ms |
 
-Na massa de hoje, o pool de conexões e a consulta única já derrubam o tempo; os índices garantem que ele **não volte a crescer** com a base (as buscas por `reuniao_id` e por dia passam de proporcionais ao tamanho da tabela para proporcionais ao que é devolvido). A medição sob carga fica para a fase 4.
+Na massa de hoje, o pool de conexões e a consulta única já derrubam o tempo; os índices garantem que ele **não volte a crescer** com a base (as buscas por `reuniao_id` e por dia passam de proporcionais ao tamanho da tabela para proporcionais ao que é devolvido). A medição sob carga está na [D16](#d16-resultado-de-desempenho).
 
 ### Diferenças de valor em relação ao legado
 
@@ -328,6 +339,7 @@ São só as documentadas: o semáforo do OEE entre 75% e 85% no resumo (D2: a me
 - Capacidade: o legado atende cerca de 2 painéis por segundo e 3,5 listas de reuniões por segundo, nos dois cenários de banco, e a fila cresce em linha reta com o número de pessoas (150 painéis: 74 s para a última). A API nova atende 389 a 451 painéis por segundo e 714 a 800 listas por segundo, e a última das 150 respostas chega em 0,2 a 0,4 s: cerca de 200 vezes mais telas por segundo.
 - Os índices continuam necessários para o crescimento da base (D15 mostra as varreduras de tabela inteira que eles evitam); nesta massa, o efeito aparece no `EXPLAIN`, não no tempo de ponta a ponta.
 - O legado também tem um modo de falha que o tempo não mostra: uma carga de 150 painéis abre ~14.400 conexões e esgota as portas do Windows (~8.000 sockets em `TIME_WAIT`); na primeira tentativa, sem pausa entre as cargas, as requisições seguintes falharam com "Failed to connect to 127.0.0.1:55432". O script agora espera as portas liberarem antes de cada carga, e a execução final ficou sem erros.
+- Um efeito colateral dos índices: o legado não ordena os comentários do resumo nem os do plano, e com os índices no banco passa a devolvê-los em outra ordem. O gabarito foi gravado antes dos índices e bate com a API nova, que ordena de forma explícita (D15). Não afeta o desempenho.
 
 **Consequência.** A meta do plano (um número fixo de consultas e capacidade sem fila nas cargas da auditoria) está cumprida e medida; o resultado pode ser refeito com `npm run desempenho`.
 
@@ -347,15 +359,14 @@ São só as documentadas: o semáforo do OEE entre 75% e 85% no resumo (D2: a me
 
 **Erros.** O cliente HTTP transforma qualquer resposta de erro em `ErroDaApi`, com o status e o corpo `{erro}`. A tela mostra a mensagem real do servidor, o `id_requisicao` quando existe e o botão "Tentar de novo". Só falha de rede tenta sozinha uma vez; erro respondido pelo servidor não é repetido sem o usuário pedir.
 
-**Sem paginação.** As listas mostram o que a API devolve (no máximo 12 reuniões, PIAPs e escalonamentos por consulta, sem paginação no contrato) e a tela avisa isso. A decisão de paginar continua em aberto.
+**Sem paginação.** As listas mostram o que a API devolve (no máximo 12 reuniões, 12 PIAPs e 15 escalonamentos por consulta, sem paginação no contrato) e a tela avisa isso. A decisão de paginar está na D18.
 
 **Sem CORS.** O cliente usa caminhos relativos. Em desenvolvimento, o Vite encaminha `/api` e `/health` para a API (`API_URL`, padrão `http://localhost:3000`); em produção, o servidor web faz o mesmo papel (D12).
 
 ---
 
-## Próximas decisões
+## D18. Paginação e código morto do legado
 
-Registradas ao longo da construção, nas fases indicadas no [plano de entrega](docs/PLANO-DE-ENTREGA.md):
+**Paginação: não adicionada.** Os limites do legado (12 reuniões, 12 PIAPs, 15 escalonamentos e o padrão de 10 fotos no painel) fazem parte do contrato (D1), e paginar seria uma extensão de contrato que nenhum consumidor pede. As telas avisam o limite (D17).
 
-- **Paginação:** adicionar ou não, mantendo os limites atuais como padrão.
-- **Código morto do legado:** o destino das regras calculadas e nunca exibidas.
+**Código morto do legado: não reproduzido.** O legado calcula e nunca devolve a prioridade P0 a P3, a saúde operacional, os alertas, o desvio de duração, o tipo de escalonamento e a cadeia completa de escalonamentos. Como nada disso aparece em resposta alguma, a API nova não os calcula (auditoria, seção 6).
