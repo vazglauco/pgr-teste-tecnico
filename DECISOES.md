@@ -32,6 +32,8 @@ As decisões partem do que foi descoberto na [auditoria do legado](docs/auditori
 
 **Consequência.** No resumo, o campo `semaforo` passa a sair AMARELO para OEE entre 75% e 85%. É a regra que o painel já usava e a única coerente com os limites cadastrados.
 
+**Direção.** O legado decide se "maior é melhor" olhando o nome do indicador (`== "OEE"`). A função nova não olha o nome: se o limite verde é maior que o amarelo (OEE, 85 e 75), maior é melhor; senão, menor é melhor (Delay, Speed Loss e Waste). Para os quatro indicadores de hoje o resultado é o mesmo, mas um indicador novo passa a funcionar só com os limites cadastrados, sem alterar código e sem depender de como alguém escreveu o nome.
+
 ---
 
 ## D3. Painel: as fotos de um mesmo dia aparecem agrupadas, e o agrupamento é feito na tela
@@ -198,11 +200,25 @@ As decisões partem do que foi descoberto na [auditoria do legado](docs/auditori
 
 ---
 
+## D14. Validação de parâmetros e números em texto
+
+**Contexto.** Os filtros chegam como texto e `override_valor` e `meta_indicador.valor` são `varchar`. O legado valida à mão, em cada rota, e converte número de um jeito que tem um defeito escondido.
+
+**Escolha.**
+- **Mensagens iguais às do legado**, com o mesmo formato de erro (`plantaId inválido` com `valor_recebido`, `nivel inválido` com `valores_aceitos`, `Filtro de status inválido` etc.). Todo parâmetro é aparado; vazio ou só espaço vale como ausente. `turno` e `top3` desconhecidos são ignorados, sem erro, como no legado; `dias` fora de 1 a 30 vira 10 (D6).
+- **Vírgula decimal aceita.** Número em texto é convertido só se for `-?dígitos` com ponto ou vírgula decimal; o resto vira "sem valor". O legado usa `double.TryParse` com `NumberStyles.Any`, que trata a vírgula como separador de milhar: "80,25" viraria 8025. Hoje o defeito é latente (na massa, 4.974 overrides com ponto e nenhum com vírgula), mas bastaria um override digitado em português para o semáforo errar.
+- **Id acima de `integer` responde como inexistente.** Um id só com dígitos mas maior que 2147483647 tem formato válido; só não pode existir. O legado dava 500 no dashboard (`int.Parse` estoura) e passava o número cru ao SQL. Aqui a validação devolve "inexistente" e a rota responde vazio ou 404 sem consultar o Postgres, que reclamaria de valor fora da faixa. Zeros à esquerda valem o número ("007" é 7).
+- **Fallback de tendência não reproduzido.** A tendência vem do `kpi_json` da foto (`tendencia`, depois `trend`, senão ESTAVEL). O legado tem ainda um cálculo de reserva, que compara o OEE com o da foto anterior, mas ele só roda quando o JSON não pode ser lido, o que não acontece numa coluna `jsonb`. Na massa, 100% das fotos têm `tendencia`. O cálculo de reserva não volta.
+
+**Consequência.** As regras são funções puras em `apps/api/src/dominio/`, cobertas por testes unitários, e as rotas só traduzem o resultado em resposta.
+
+---
+
 ## Próximas decisões
 
 Registradas ao longo da construção, nas fases indicadas no [plano de entrega](docs/PLANO-DE-ENTREGA.md):
 
-- **D14. Estratégia de consulta por rota e índices** (fase 3).
+- **D15. Estratégia de consulta por rota e índices** (fase 3).
 - **Paginação:** adicionar ou não, mantendo os limites atuais como padrão.
 - **Código morto do legado:** o destino das regras calculadas e nunca exibidas.
 - **Resultado de desempenho:** antes × depois medido (fase 4).

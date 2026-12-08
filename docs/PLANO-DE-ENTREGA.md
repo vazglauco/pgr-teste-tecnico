@@ -84,7 +84,7 @@ Cada rota com a consulta, os índices (como migração), o teste de integração
 | `GET /api/escalonamentos` | 20–28 → 1 |
 | `GET /api/dashboard/:plantaId` (D4, D5, D6) | 96–272 → 2 |
 
-`DECISOES.md`: **D14**, como cada rota foi resolvida, os índices criados e o `EXPLAIN` antes e depois.
+`DECISOES.md`: **D15**, como cada rota foi resolvida, os índices criados e o `EXPLAIN` antes e depois.
 
 **Pronto quando:** as 5 rotas passam nos testes de contrato, e as únicas diferenças de valor em relação ao legado são as documentadas.
 
