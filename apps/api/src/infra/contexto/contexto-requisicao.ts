@@ -31,3 +31,8 @@ export function tempoDecorridoMs(): number {
   if (!contexto) return 0;
   return Math.round(Number(process.hrtime.bigint() - contexto.inicio) / 1_000_000);
 }
+
+/** Os dois campos de diagnóstico que as respostas carregam (`tempo_ms` e `consultas_sql`). */
+export function diagnosticoDaRequisicao(): { tempo_ms: number; consultas_sql: number } {
+  return { tempo_ms: tempoDecorridoMs(), consultas_sql: consultasNaRequisicao() };
+}

@@ -28,3 +28,19 @@ export async function chamar<T = unknown>(
   const resposta = await app.inject({ method: opcoes.metodo ?? 'GET', url, headers: opcoes.cabecalhos });
   return { status: resposta.statusCode, corpo: resposta.json() as T, cabecalhos: resposta.headers };
 }
+
+/**
+ * Quantas consultas ao banco `acao` fez, medido pelo contador do /health
+ * (que mede tudo o que o processo enviou ao Postgres, inclusive nas respostas de erro).
+ */
+export async function consultasFeitasPor(
+  app: NestFastifyApplication,
+  acao: () => Promise<unknown>,
+): Promise<number> {
+  const lerContador = async (): Promise<number> =>
+    (await chamar<{ consultasAcumuladas: number }>(app, '/health')).corpo.consultasAcumuladas;
+  const antes = await lerContador();
+  await acao();
+  // O segundo /health também faz uma consulta (select 1): não conta
+  return (await lerContador()) - antes - 1;
+}

@@ -88,3 +88,38 @@ function comparar(atual: Formato, esperado: Formato, caminho: string, diferencas
     }
   }
 }
+
+const CAMPOS_DE_DIAGNOSTICO = ['tempo_ms', 'consultas_sql'];
+
+/** Cópia da resposta sem `tempo_ms` e `consultas_sql`, que mudam a cada chamada. */
+export function semDiagnostico<T extends object>(resposta: T): Omit<T, 'tempo_ms' | 'consultas_sql'> {
+  return Object.fromEntries(
+    Object.entries(resposta).filter(([chave]) => !CAMPOS_DE_DIAGNOSTICO.includes(chave)),
+  ) as Omit<T, 'tempo_ms' | 'consultas_sql'>;
+}
+
+/**
+ * Lista onde as chaves de um objeto aparecem em ordem diferente da do gabarito (D1: a ordem
+ * dos campos também é contrato). Percorre listas item a item, até o menor tamanho.
+ */
+export function chavesForaDeOrdem(atual: unknown, gabarito: unknown, caminho = '$'): string[] {
+  if (Array.isArray(atual) && Array.isArray(gabarito)) {
+    const comuns = Math.min(atual.length, gabarito.length);
+    return Array.from({ length: comuns }, (_, i) =>
+      chavesForaDeOrdem(atual[i], gabarito[i], `${caminho}[${i}]`),
+    ).flat();
+  }
+  if (atual && gabarito && typeof atual === 'object' && typeof gabarito === 'object') {
+    const a = atual as Record<string, unknown>;
+    const g = gabarito as Record<string, unknown>;
+    const diferencas =
+      Object.keys(a).join(',') === Object.keys(g).join(',')
+        ? []
+        : [`${caminho}: ordem ${Object.keys(a).join(',')} (esperado ${Object.keys(g).join(',')})`];
+    for (const chave of Object.keys(g)) {
+      if (chave in a) diferencas.push(...chavesForaDeOrdem(a[chave], g[chave], `${caminho}.${chave}`));
+    }
+    return diferencas;
+  }
+  return [];
+}

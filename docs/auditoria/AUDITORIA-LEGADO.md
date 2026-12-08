@@ -160,15 +160,16 @@ O painel da fábrica 1 promete as 10 fotos mais recentes. Elas são:
 
 Na base existem várias "fotos" para o mesmo dia e fábrica (2.825 dos 3.487 pares dia-fábrica têm mais de uma), e o legado mostra todas. Cada foto corresponde a uma reunião: a foto 1540 tem a mesma fábrica e a mesma data da reunião 1540, e isso vale para as 12.000 fotos. Um dia com 4 reuniões tem 4 fotos. Exibidas em lista corrida, sem agrupamento por dia, elas fazem quem olha o painel achar que vê 10 dias, quando vê 3.
 
-### 5.3 Cada dia mostra 8 medições quaisquer, e às vezes o OEE some
+### 5.3 Cada dia mostra 8 medições quaisquer, e às vezes um indicador some
 
-Num dia, uma fábrica tem de 18 a 22 medições, vindas de 6 ou 7 reuniões (em casos extremos, até 51). O painel mostra **as 8 primeiras que o banco devolver**, sem nenhum critério (`MotorIndicadoresLegado.cs:248`).
+Num dia, uma fábrica tem tipicamente 17 medições (de 3 a 51; 90% dos dias têm até 29), vindas de várias reuniões. O painel mostra **as 8 primeiras que o banco devolver**, sem nenhum critério (`MotorIndicadoresLegado.cs:248`).
 
 Na prática:
-- nas 3 fotos de **31/12**, as 8 medições escolhidas são só de Delay, Speed Loss e Waste: **o OEE não aparece**;
+- em **80% dos dias** (2.982 de 3.752 pares dia-fábrica) há mais de 8 medições, e as 8 exibidas são as que estiverem primeiro no disco, sem relação com reunião, indicador ou horário;
+- em **81 dias (2,2%)**, um indicador medido no dia não aparece em nenhuma foto; em 18 deles, é o OEE. Exemplo: na fábrica 1, em 14/10/2026, houve medições dos 4 indicadores, mas o painel mostra só Delay, Waste e OEE: o Speed Loss some;
 - a medição 1540 aparece **4 vezes** (uma em cada foto do dia 30/12).
 
-Isso acontece em **80% dos dias**.
+A ordem "do disco" foi simulada no banco e reproduz exatamente as medições que o legado devolveu para 29, 30 e 31/12 na fábrica 1. Ela também pode mudar sozinha: basta um `VACUUM` ou um índice novo para o banco devolver outras 8.
 
 ### 5.4 A meta exibida é ambígua
 
@@ -313,7 +314,7 @@ Convenções: JSON com nomes em `snake_case`. Acentos saem escapados (`"Síntese
 | 2 | N+1 em todas as rotas | Alta | loops em `GerenciadorCrDigital.cs:183, 538, 607, 653, 773`; `MotorIndicadoresLegado.cs:181, 253`; `ProcessadorOcorrenciasRotina.cs:226, 307, 443` | 20 a 272 consultas por tela |
 | 3 | Sem índices além das chaves primárias | Alta | `sql/schema.sql` | leitura completa de 8 mil a 29 mil linhas por busca |
 | 4 | Semáforo do OEE diverge entre resumo e painel | Alta | `GerenciadorCrDigital.cs:691` × `MotorIndicadoresLegado.cs:466` | 4.550 de 16.000 medições |
-| 5 | Painel mostra 8 medições sem critério | Alta | `MotorIndicadoresLegado.cs:248` | 80% dos dias; OEE some em 31/12 na fábrica 1 |
+| 5 | Painel mostra 8 medições sem critério | Alta | `MotorIndicadoresLegado.cs:248` | 80% dos dias com escolha arbitrária; 2,2% com indicador sumido |
 | 6 | Várias fotos do mesmo dia no painel | Média | dados + `MotorIndicadoresLegado.cs:167` | 10 fotos = 3 dias na fábrica 1 |
 | 7 | Meta escolhida sem critério | Média | `MotorIndicadoresLegado.cs:291` | 9.100 de 10.568 combinações |
 | 8 | Fila sob concorrência | Média | `Program.cs:245` + item 1 | 150 simultâneas → 47 s |

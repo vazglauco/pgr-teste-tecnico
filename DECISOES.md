@@ -53,7 +53,7 @@ As decisões partem do que foi descoberto na [auditoria do legado](docs/auditori
 
 ## D4. Painel: cada foto detalha no máximo uma medição por indicador
 
-**Contexto.** Para cada foto, o legado lista "até 8 medições" da fábrica naquele dia, sem ordenação. Um dia tem de 18 a 22 medições (até 51), vindas de várias reuniões, então as 8 exibidas são quaisquer. No dia 31/12 da fábrica 1, o OEE não aparece em nenhuma das 3 fotos. Isso acontece em 80% dos dias. O README descreve a rota como "detalhamento dos 4 KPIs da planta (Delay, Speed Loss, Waste, OEE)".
+**Contexto.** Para cada foto, o legado lista "até 8 medições" da fábrica naquele dia, sem ordenação. Um dia tem tipicamente 17 medições (de 3 a 51), vindas de várias reuniões. Em 80% dos dias há mais de 8, e as exibidas são quaisquer. Em 81 dias (2,2%), um indicador medido some do painel; em 18 deles, o OEE (ex.: fábrica 1, 14/10/2026, sem Speed Loss). O README descreve a rota como "detalhamento dos 4 KPIs da planta (Delay, Speed Loss, Waste, OEE)".
 
 **Alternativas.**
 - *Manter 8, ordenadas por id:* resultado estável, mas continua escondendo indicadores.
@@ -214,11 +214,90 @@ As decisões partem do que foi descoberto na [auditoria do legado](docs/auditori
 
 ---
 
+## D15. Estratégia de consulta por rota e índices
+
+**Contexto.** O legado faz de 20 a 272 consultas por tela, uma por item (N+1), e o banco só tem índices nas chaves primárias (auditoria, seção 3). A meta do plano é um número **fixo** de consultas por rota, que não cresça com os dados.
+
+**Técnica escolhida.** Em todas as rotas, a página sai primeiro (filtro, ordem, limite, numa CTE) e, **só para essas poucas linhas**, o banco agrega o que falta com `LATERAL` e `json_agg`: contagens, listas aninhadas, a planta, o autor. As alternativas eram:
+- *Poucas consultas com `= ANY($1)`* (uma por tabela filha, juntando na aplicação): também tem número fixo de consultas, mas manda mais idas ao banco e obriga a montar os agrupamentos em código. Fica reservado para o caso em que uma consulta única fique ilegível. Não foi preciso.
+- *Um `JOIN` único entre todas as tabelas filhas:* multiplica as linhas (participantes × pilares × medições × …) e obriga a desfazer o produto cartesiano na aplicação. Cada parte vem como uma lista JSON própria, então não há multiplicação.
+
+Datas e horas saem do banco já como texto (`::text`), no formato do contrato; o `json_agg` não as reformata. As regras de negócio continuam nas funções de `dominio/` (semáforo, meta, KPIs, tendência, plano em aberto, conversão de número): o SQL busca, o código decide. Todo valor do usuário vai como parâmetro. As consultas usam o builder tipado do Kysely (`with`, `leftJoin`, `jsonArrayFrom`/`jsonObjectFrom`, `distinctOn`), com o tipo de cada linha inferido; as listas aninhadas saem como subconsultas correlacionadas só sobre as linhas da página (o mesmo efeito do `LATERAL`, com a mesma ordem de tempo); `sql` aparece só em trechos pontuais (`extract(hour ...)` do turno). O `EXPLAIN` abaixo, conferido de novo, vale para o SQL que o Kysely gera (mesma ordem de tempo e mesma forma de plano).
+
+| Rota | Consultas (legado → novo) | Como |
+|---|---|---|
+| `GET /api/reunioes` | 61 → **1** | Página de 12 reuniões; planta por `LEFT JOIN`; presença, problemas e planos por `LATERAL` (índices por `reuniao_id`). Os planos voltam como lista pequena (concluído, status) e `planoEstaEmAberto` decide quais estão abertos. |
+| `GET /api/reunioes/:id/resumo` | 28–33 → **1** | Uma linha de reunião com seis listas JSON (participantes, pilares, indicadores, planos com seus comentários, problemas com seus escalonamentos, comentários), cada uma por subconsulta correlacionada com índice. Semáforo por `calcularSemaforo` (D2). Reunião inexistente também custa 1 consulta, como no legado. |
+| `GET /api/piaps` | 45 → **1** | Página de 12; autor por `LEFT JOIN`; escalonamentos e os 5 comentários mais recentes (com o nome do autor) por `LATERAL`. |
+| `GET /api/escalonamentos` | 20–28 → **1** | Página de 15; o problema e o escalonamento anterior por `LEFT JOIN` na chave primária. A cadeia de saltos seguintes, que o legado percorria só para uma estatística em memória que ninguém lê, não é buscada. O número deixa de depender de quais telas foram abertas antes (era 28 ou 20). |
+| `GET /api/dashboard/:plantaId` | 96 (10 fotos) e 272 (30 fotos) → **2** | (1) a planta, que decide o 404; (2) as N fotos, cada uma com, por `LATERAL`, a medição mais recente de cada indicador do dia (`DISTINCT ON (indicador_id)` ordenado por id decrescente, D4) e as metas do dia. `escolherMeta` aplica a regra do D5, `tendenciaDoSnapshot` lê a tendência e `kpisDoSnapshot` garante o formato (uma por indicador, na ordem do indicador). Uma só consulta não valeria o ganho: obrigaria a repetir a planta em cada foto e a tratar o caso sem fotos. |
+
+`consultas_sql` e `tempo_ms` vêm do contexto da requisição (AsyncLocalStorage aberto pelo middleware). Conferi que o contexto chega até a consulta com o Nest sobre Fastify e que requisições simultâneas não misturam as contagens (teste com 60 chamadas em paralelo), então o mecanismo não precisou mudar. Os testes de integração também confrontam o `consultas_sql` informado com o contador do `/health`, que conta o que o Postgres de fato recebeu.
+
+### Ordenações que o legado não tinha
+
+O legado deixava várias listas sem `ORDER BY` (saíam na ordem física da tabela). Agora todas têm ordem, e a escolhida é a que o gabarito já mostrava, para o contrato não mudar:
+
+- resumo: participantes por `pessoa_id`; pilares por `ordem` e depois `pilar_id`; medições, planos, problemas, escalonamentos e comentários (da reunião e de cada plano) por `id` crescente;
+- PIAPs: os "5 mais recentes" por `criado_em` decrescente e **`id` decrescente**. Todos os comentários têm a mesma hora (12:30), então só o dia separa uns dos outros, e 2 comentários no mesmo dia empatavam (ex.: problema 61); o `id` desempata, e o resultado fica o mesmo a cada chamada;
+- painel: fotos por data e `id` decrescentes (como no legado); KPIs por `indicador_id` (D4).
+
+### Índices (migração `0001-indices`)
+
+Criados com `CREATE INDEX IF NOT EXISTS` pelo `Migrator` do Kysely, sem alterar nenhuma coluna nem o `sql/schema.sql`. `npm run migrar -w apps/api` (depois do `build`) aplica no banco configurado pelas mesmas variáveis `PGR_DB_*` da API; a suíte de integração aplica depois de carregar a massa. A migração tem `down`.
+
+| Índice | Atende | Antes |
+|---|---|---|
+| `piap (reuniao_id)` | total de problemas por reunião; problemas do resumo | leitura de 8.000 linhas por reunião |
+| `plano_acao (reuniao_id)` | planos por reunião | 18.000 linhas por reunião |
+| `indicador_valor (reuniao_id)` | indicadores do resumo | 64.000 linhas |
+| `comentario (entidade_tipo, entidade_id, criado_em desc, id desc)` | comentários da reunião, do plano e do problema (os 5 mais recentes já saem na ordem) | 25.000 linhas |
+| `escalonamento (piap_id, id)` | escalonamentos de um problema | 13.223 linhas |
+| `dashboard_snapshot (planta_id, periodo desc, id desc)` | as N fotos mais recentes, sem ordenar | 12.000 linhas |
+| `indicador_valor (planta_id, periodo, indicador_id, id desc)` | medição mais recente por indicador no dia (`DISTINCT ON` sem ordenar) | 64.000 linhas por foto |
+| `meta_indicador (planta_id, periodo, indicador_id)` | metas do dia | 64.000 linhas por foto |
+| `reuniao (planta_id, nivel, id)` | filtro de planta e nível juntos, já na ordem de `id` | 20.000 linhas |
+
+`reuniao_usuario` e `reuniao_pilar` não precisaram de índice: a chave primária delas já começa por `reuniao_id`. Também não criei índice para `status`/`top3` dos PIAPs nem para os níveis dos escalonamentos: com 8.000 e 13.000 linhas, a varredura pela chave primária ou da tabela inteira custa 1 a 2 ms, e um índice a mais só encareceria escrita sem ganho que se meça.
+
+### Efeito medido (`EXPLAIN (ANALYZE, BUFFERS)`, Postgres 16 do ambiente de desenvolvimento, massa oficial)
+
+Mesmas consultas, antes e depois dos índices (`Buffers` são páginas lidas do cache; é a medida estável, o tempo oscila de uma execução para outra):
+
+| Consulta | Tempo antes → depois | Páginas lidas antes → depois | Varreduras de tabela inteira antes → depois |
+|---|---|---|---|
+| Lista de reuniões (`plantaId=1`) | 34,9 ms → 0,4 ms | 8.262 → 104 | `piap` (12 × 8.000 linhas) e `plano_acao` (12 × 18.000) → nenhuma |
+| Resumo da reunião 106 | 14,6 ms → 2,1 ms | 3.505 → 56 | `indicador_valor`, `piap`, `plano_acao`, `comentario`, `escalonamento` → só as tabelas de 4 a 180 linhas |
+| Painel, 30 fotos | 517,7 ms → 5,7 ms | 58.016 → 1.283 | `indicador_valor` e `meta_indicador` (30 × 64.000 linhas cada) e `dashboard_snapshot` → nenhuma |
+| PIAPs (`status=ABERTO&top3=true`) | 34,7 ms → 2,6 ms | 9.808 → 366 | `escalonamento` (12 × 13.223) e `comentario` (12 × 25.000) → nenhuma; sobra a leitura de `piap` para o filtro |
+| Reuniões (`plantaId=12&nivel=N5`, turno B) | 1,6 ms → 0,2 ms | | `reuniao` inteira (20.000) → busca pelo índice |
+| Escalonamentos | 0,2 ms → 0,2 ms | 66 → 66 | nenhuma (a chave primária já resolve; sem ganho, nem era esperado) |
+
+Os "antes" já são as consultas novas (uma só por rota) sem os índices; ou seja, a tabela mostra o que os índices acrescentam. O ganho da troca de N+1 por uma consulta está na medição de ponta a ponta, com a API nova no mesmo banco (mediana de 20 chamadas seguidas, `tempo_ms` informado pela própria resposta):
+
+| Rota | Legado | Nova, sem índices | Nova, com índices |
+|---|---|---|---|
+| `/api/reunioes` | 965 ms, 61 consultas | 21 ms | 3 ms |
+| `/api/reunioes/1/resumo` | ~440 ms, 28 consultas | 13 ms | 6 ms |
+| `/api/dashboard/1` (10 fotos) | 1.694 ms, 96 consultas | 85 ms | 5 ms |
+| `/api/dashboard/1?dias=30` | 4.725 ms, 272 consultas | 265 ms | 7 ms |
+| `/api/piaps` | 805 ms, 45 consultas | 34 ms | 4 ms |
+| `/api/escalonamentos` | 347 ms, 20–28 consultas | 4 ms | 4 ms |
+
+Na massa de hoje, o pool de conexões e a consulta única já derrubam o tempo; os índices garantem que ele **não volte a crescer** com a base (as buscas por `reuniao_id` e por dia passam de proporcionais ao tamanho da tabela para proporcionais ao que é devolvido). A medição sob carga fica para a fase 4.
+
+### Diferenças de valor em relação ao legado
+
+São só as documentadas: o semáforo do OEE entre 75% e 85% no resumo (D2: a medição 1540 passa de VERDE para AMARELO), os `kpis` do painel (D4: no máximo um por indicador, o de maior id do dia) e o `tipo_periodo` da meta (D5). Fora isso, os testes de contrato comparam todos os valores dos 13 gabaritos com a resposta da API e passam.
+
+**Consequência.** O custo de cada rota é conhecido e constante; os testes de integração fixam o número de consultas (`consultas_sql` = 1, 1, 1, 1 e 2), então um N+1 que volte por descuido quebra a suíte.
+
+---
+
 ## Próximas decisões
 
 Registradas ao longo da construção, nas fases indicadas no [plano de entrega](docs/PLANO-DE-ENTREGA.md):
 
-- **D15. Estratégia de consulta por rota e índices** (fase 3).
 - **Paginação:** adicionar ou não, mantendo os limites atuais como padrão.
 - **Código morto do legado:** o destino das regras calculadas e nunca exibidas.
 - **Resultado de desempenho:** antes × depois medido (fase 4).

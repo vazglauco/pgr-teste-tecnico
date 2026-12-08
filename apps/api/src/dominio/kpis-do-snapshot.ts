@@ -1,7 +1,7 @@
 /**
  * KPIs detalhados de uma foto do painel (D4): no máximo uma medição por indicador,
  * a de maior id (a mais recente do dia), ordenadas por indicador_id.
- * O legado listava "até 8" sem ordem, escondendo o OEE em 80% dos dias.
+ * O legado listava "até 8" sem ordem: escolha arbitrária em 80% dos dias e um indicador sumido em 2,2%.
  */
 export function kpisDoSnapshot<T extends { id: number; indicador_id: number }>(medicoes: readonly T[]): T[] {
   const maisRecentePorIndicador = new Map<number, T>();

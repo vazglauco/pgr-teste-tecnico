@@ -4,6 +4,10 @@ import { CONFIGURACAO, type Configuracao } from './config/configuracao.js';
 import { BancoModule } from './infra/banco/banco.module.js';
 import { ContextoRequisicaoMiddleware } from './infra/contexto/contexto-requisicao.middleware.js';
 import { EstatisticasService } from './infra/contexto/estatisticas.service.js';
+import { DashboardModule } from './modulos/dashboard/dashboard.module.js';
+import { EscalonamentosModule } from './modulos/escalonamentos/escalonamentos.module.js';
+import { PiapsModule } from './modulos/piaps/piaps.module.js';
+import { ReunioesModule } from './modulos/reunioes/reunioes.module.js';
 import { SaudeController } from './modulos/saude/saude.controller.js';
 
 /** Configuração e estatísticas disponíveis para toda a aplicação. */
@@ -38,7 +42,15 @@ export class AppModule implements NestModule {
   static com(config: Configuracao): DynamicModule {
     return {
       module: AppModule,
-      imports: [NucleoModule.com(config), moduloDeLog(config), BancoModule],
+      imports: [
+        NucleoModule.com(config),
+        moduloDeLog(config),
+        BancoModule,
+        ReunioesModule,
+        DashboardModule,
+        PiapsModule,
+        EscalonamentosModule,
+      ],
       controllers: [SaudeController],
     };
   }
