@@ -1,0 +1,43 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: Bahnschrift, 'DIN Alternate', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+
+  --color-concreto: #e6e9e4;
+  --color-chapa: #f6f7f4;
+  --color-linha: #c5cbc4;
+  --color-tinta: #1b2a2f;
+  --color-tinta-suave: #4b5c61;
+  --color-petroleo: #1d4a5a;
+  --color-petroleo-escuro: #14323e;
+  --color-petroleo-claro: #d5e3e7;
+
+  --color-verde: #1a7f45;
+  --color-amarelo: #f0b400;
+  --color-vermelho: #c0302a;
+  --color-destaque: #fff1c2;
+}
+
+@layer base {
+  html {
+    font-size: 17px;
+  }
+  body {
+    @apply bg-concreto text-tinta font-sans antialiased;
+  }
+  /* Números alinhados em coluna, importante em tabelas de KPI. */
+  table,
+  .numerico {
+    font-variant-numeric: tabular-nums;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-amarelo);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}

@@ -16,7 +16,7 @@ Cada commit deixa o projeto **funcionando** (compila e os testes passam). As men
 | 3 | `feat: rotas de consulta otimizadas` | As 5 rotas com SQL otimizado, índices e testes de contrato |
 | 4 | `perf: comparação de desempenho com o legado` | Antes × depois medido |
 | 5 | `feat: interface web` | As telas em React consumindo a API |
-| 6 | `build: docker compose, CI e README` | Tudo sobe com um comando |
+| 6 | `build: docker compose e README` | Tudo sobe com um comando e passa numa auditoria independente |
 
 ---
 
@@ -121,14 +121,14 @@ Cada rota com a consulta, os índices (como migração), o teste de integração
 
 ## Fase 6: entrega
 
-**Commit:** `build: docker compose, CI e README`
+**Commit:** `build: docker compose e README`
 
 - Dockerfiles da API e da web.
 - Compose separado do original, que sobe banco, carga de dados, API e interface (servida por Nginx, que encaminha `/api` para a API).
-- GitHub Actions: lint, tipos e testes a cada push.
+- Auditoria independente da entrega: uma revisão feita do zero, sem o contexto de quem construiu, que confere os requisitos do enunciado, o contrato contra o gabarito do legado, os números citados nos documentos (refazendo as medições), os testes, o desempenho e o passo a passo do README numa instalação limpa. Os achados são corrigidos antes do commit. Não há CI: o repositório não vai para um servidor de integração contínua, e a mesma verificação (lint, tipos e testes) roda localmente com `npm test`.
 - README da solução: como rodar, testar e medir, mapa do repositório e links para a auditoria e as decisões.
 
-**Pronto quando:** numa máquina só com Docker, um comando sobe tudo e o README leva do zero à tela funcionando.
+**Pronto quando:** numa máquina só com Docker, um comando sobe tudo, o README leva do zero à tela funcionando e a auditoria independente não deixa achado bloqueante ou importante em aberto.
 
 ---
 

@@ -11,3 +11,4 @@ docker-compose.yml
 package-lock.json
 DECISOES.md
 docs
+.claude

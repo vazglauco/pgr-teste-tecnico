@@ -333,6 +333,26 @@ São só as documentadas: o semáforo do OEE entre 75% e 85% no resumo (D2: a me
 
 ---
 
+## D17. Interface
+
+**Escolha de planta.** A API não tem rota que liste plantas e não criamos uma. O seletor usa os ids 1 a 12 (as plantas do cadastro); o nome só aparece depois da resposta, vindo de `planta_nome` (reuniões) ou `planta` (painel). Se o cadastro crescer, a lista de plantas passa a ser uma rota da API e o seletor a consome.
+
+**Filtros na URL.** Planta, nível, turno, status, top3, níveis de origem/destino e quantidade de fotos ficam na query string. Recarregar ou colar o link mantém a tela. Filtro vazio não vai para a API.
+
+**Painel.** O seletor diz "Quantidade de fotos (não é número de dias)", porque o `dias` da API conta fotos (D6). O agrupamento por dia (D3) é a função pura `agruparFotosPorDia`: não reordena, e a ordem dos dias e das fotos é a da API (mais recente primeiro). Os indicadores detalhados (D4) dependem só da planta e do dia, então são iguais em todas as fotos do mesmo dia; a API os repete em cada foto para manter o contrato, e a tela mostra a tabela uma vez por dia, com as fotos (Delay, Speed Loss, Waste, OEE e tendência) abaixo. Status vindos do banco sem acento ("CONCLUIDA", "NAO_INICIADO") são exibidos com acento.
+
+**Semáforo.** O componente só desenha o valor de `semaforo` que a API devolve (D2); o front não compara valor com meta. Cor, forma (círculo, triângulo, quadrado) e texto aparecem juntos, para não depender só da cor.
+
+**Datas e números sem fuso.** As datas da API são texto sem fuso. A tela formata por texto (`2026-12-31` vira `31/12/2026`) e nunca usa `new Date()`, que interpretaria a data como UTC e mostraria o dia anterior no Brasil. Números usam `Intl.NumberFormat('pt-BR')` com até 2 casas, e a unidade vem da API.
+
+**Erros.** O cliente HTTP transforma qualquer resposta de erro em `ErroDaApi`, com o status e o corpo `{erro}`. A tela mostra a mensagem real do servidor, o `id_requisicao` quando existe e o botão "Tentar de novo". Só falha de rede tenta sozinha uma vez; erro respondido pelo servidor não é repetido sem o usuário pedir.
+
+**Sem paginação.** As listas mostram o que a API devolve (no máximo 12 reuniões, PIAPs e escalonamentos por consulta, sem paginação no contrato) e a tela avisa isso. A decisão de paginar continua em aberto.
+
+**Sem CORS.** O cliente usa caminhos relativos. Em desenvolvimento, o Vite encaminha `/api` e `/health` para a API (`API_URL`, padrão `http://localhost:3000`); em produção, o servidor web faz o mesmo papel (D12).
+
+---
+
 ## Próximas decisões
 
 Registradas ao longo da construção, nas fases indicadas no [plano de entrega](docs/PLANO-DE-ENTREGA.md):
